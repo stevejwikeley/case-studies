@@ -45,6 +45,30 @@ a{color:inherit}
 .tabs a[aria-current=page]{box-shadow:inset 0 -4px 0 var(--y);font-weight:600}
 .tabs a[aria-current=page]::before{color:var(--ink)}
 
+/* folding nav: tabs collapse into a Menu button once you scroll */
+.top .wrap{transition:padding .3s}
+.top.folded .wrap{padding-top:8px;padding-bottom:8px}
+.tabs a{transition:opacity .22s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.top.folding .tabs a{opacity:0;transform:translateX(calc((5 - var(--k,0)) * 18px)) scale(.92);transition-delay:calc(var(--k,0) * 28ms)}
+.top.unfold .tabs a{animation:tabin .4s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc((4 - var(--k,0)) * 40ms)}
+@keyframes tabin{from{opacity:0;transform:translateX(28px)}}
+.navbtn{display:none;align-items:center;gap:12px;min-height:44px;padding:0 14px 0 12px;border:2px solid var(--ink);background:var(--bg);font:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer}
+.navbtn .ticks{position:relative;display:flex;align-items:flex-end;gap:4px;height:16px}
+.navbtn .ticks i{display:block;width:2px;height:9px;background:#bdbdb8;transition:height .3s,background .3s}
+.navbtn .ticks i.on{height:16px;background:var(--ink)}
+.navbtn .ticks::after{content:"";position:absolute;left:calc(var(--i,0) * 6px - 2px);bottom:-6px;width:6px;height:3px;background:var(--y);transition:left .4s cubic-bezier(.2,.8,.2,1)}
+.navbtn:hover .ticks i{background:var(--ink)}
+.navbtn:hover .ticks i.on{height:12px}
+.top.open .navbtn{background:var(--ink);color:#fff}
+.top.open .navbtn .ticks i{background:#fff}
+.top.folded .navbtn{display:inline-flex;animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+.top.folded .tabs{position:absolute;right:max(4vw,16px);top:calc(100% + 8px);flex-direction:column;align-items:stretch;gap:0;min-width:280px;padding:8px;background:var(--bg);border:2px solid var(--ink);visibility:hidden;opacity:0;transform:translateY(-6px);transition:opacity .18s,transform .25s,visibility 0s .25s}
+.top.folded.open .tabs{visibility:visible;opacity:1;transform:none;transition:opacity .18s,transform .25s}
+.top.folded .tabs a{min-height:44px}
+.top.folded.open .tabs a{animation:tabdrop .3s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--k,0) * 35ms)}
+@keyframes tabdrop{from{opacity:0;transform:translateY(-8px)}}
+@media(max-width:760px){.me span{display:none}}
 /* case, hero */
 .case{display:none;counter-reset:sec}.case.on{display:block}
 .hero{padding-top:clamp(56px,8vw,112px);padding-bottom:clamp(48px,6vw,96px)}
@@ -305,7 +329,8 @@ table{font-size:13px}
 
 <header class="top"><div class="wrap">
 <a class="me" href="#home" data-t="home">Steve Wikeley <span>· AI product case studies</span></a>
-<nav class="tabs" aria-label="Case studies">
+<button class="navbtn" type="button" aria-expanded="false" aria-controls="tabs-nav"><span class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Menu</span></button>
+<nav class="tabs" id="tabs-nav" aria-label="Case studies">
 <a href="#agent-to-filters" data-t="agent-to-filters">Agent pilot to AI filters</a>
 <a href="#jd-parser" data-t="jd-parser">JD parser evals</a>
 <a href="#talent-match" data-t="talent-match">Talent Match 2.0</a>
@@ -1571,6 +1596,30 @@ let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>
 window.addEventListener('hashchange',()=>setTimeout(()=>draw(),0));
 setMode('precise');
 }
+}
+</script>
+<script>
+{
+const top=document.querySelector('.top'),btn=top.querySelector('.navbtn'),nav=document.getElementById('tabs-nav');
+const links=[...nav.querySelectorAll('a')];links.forEach((a,k)=>a.style.setProperty('--k',k));
+const small=matchMedia('(max-width:760px)'),still=matchMedia('(prefers-reduced-motion:reduce)');
+let folded=false,t;
+const close=()=>{top.classList.remove('open');btn.setAttribute('aria-expanded','false')};
+const open=()=>{top.classList.add('open');btn.setAttribute('aria-expanded','true');(nav.querySelector('[aria-current]')||links[0]).focus({preventScroll:true})};
+function fold(f,animate){
+  if(f===folded)return;folded=f;clearTimeout(t);top.classList.remove('folding','unfold');
+  if(f){if(animate&&!still.matches){top.classList.add('folding');t=setTimeout(()=>{top.classList.remove('folding');top.classList.add('folded')},300)}else top.classList.add('folded')}
+  else{close();top.classList.remove('folded');if(animate&&!still.matches){top.classList.add('unfold');t=setTimeout(()=>top.classList.remove('unfold'),600)}}
+}
+const check=a=>fold(small.matches||(folded?scrollY>60:scrollY>140),a);
+addEventListener('scroll',()=>check(true),{passive:true});small.addEventListener('change',()=>check(false));check(false);
+btn.addEventListener('click',()=>top.classList.contains('open')?close():open());
+nav.addEventListener('click',e=>{if(e.target.closest('a'))close()});
+document.addEventListener('click',e=>{if(!top.contains(e.target))close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&top.classList.contains('open')){close();btn.focus()}});
+const order=['home','agent-to-filters','jd-parser','talent-match','unified-search','mcp-pilot'],pre={h:0,r:1,j:2,t:3,u:4,m:5};
+function ticks(){const h=location.hash.slice(1);let i=order.indexOf(h);if(i<0)i=h.charAt(1)==='-'&&pre[h.charAt(0)]!==undefined?pre[h.charAt(0)]:0;btn.style.setProperty('--i',i);btn.querySelectorAll('.ticks i').forEach((x,k)=>x.classList.toggle('on',k===i))}
+addEventListener('hashchange',ticks);ticks();
 }
 </script>
 </body>
