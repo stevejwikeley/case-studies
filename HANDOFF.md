@@ -47,5 +47,5 @@ Agreed in a design review on a Claude design canvas. Keep to these rules when bu
 - **Type:** Inter Tight 500/600 for headings and key figures (Helvetica-like grotesque), Inter for body. Gridnik only for section numbers and the small tab numbers. Gridnik has no "→", so keep arrows in Inter Tight.
 - **Colour:** white page, black type, greys. Pink #ff2e93 marks only the new or AI part of a chart. Yellow #ffe600 is used only as a highlighter (one key fact per case, callout lead-ins, section numbers). No colour fields or tinted panels.
 - **Charts:** solid flat blocks, no texture. Before or old = light grey, after or production = black, new or AI = pink. Shapes carry meaning: one square per customer (case 1 opener), pie circles for percentages, ring vs filled dot for old vs new, full, half and empty circles for risk or confidence.
-- **Active states:** a solid black block (current tab, selected button).
+- **Active states:** the current tab gets a 4px yellow underline; a selected button is a solid black block.
 - **Fonts on the live site:** GT Pressura is no longer used. Foundry Gridnik is a desktop font file; check you have a webfont licence before the site goes public.
