@@ -107,6 +107,21 @@ a{color:inherit}
 [id$="-data"] .wrap::after,[id$="-human"] .wrap::after{background:linear-gradient(var(--g) 0 0) 0 100%/5px 30% no-repeat,linear-gradient(var(--g) 0 0) 7px 100%/5px 100% no-repeat,linear-gradient(var(--g) 0 0) 14px 100%/5px 65% no-repeat}
 [id$="-eval"] .wrap::after,[id$="-lessons"] .wrap::after{border-radius:50%}
 
+/* home */
+.me{text-decoration:none;color:var(--ink)}
+.me[aria-current=page]{box-shadow:inset 0 -4px 0 var(--y)}
+#c-home .hero .wrap::before{content:"SW"}
+#c-home .sec .wrap::before{content:"";padding:0;background:none}
+#c-home .sec .wrap::after{margin-top:26px}
+[id$="-now"] .wrap::after{border-radius:50%}
+[id$="-career"] .wrap::after{background:linear-gradient(90deg,var(--g) 0 4px,transparent 4px 7px,var(--g) 7px 11px,transparent 11px 14px,var(--g) 14px 18px);height:6px;margin-top:32px}
+.clist{list-style:none;margin:16px 0 0;padding:0}
+.clist li{border-top:1px solid var(--line)}
+.clist a{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;padding:14px 0;text-decoration:none;color:var(--ink)}
+.clist a:hover b{background:var(--hl)}
+.clist .n{font-family:Gridnik,monospace;font-size:22px;line-height:1.1;color:var(--soft)}
+.clist b{display:block;font-family:var(--dsp);font-size:19px;font-weight:600;letter-spacing:-.02em;width:max-content;max-width:100%}
+.clist b+span{display:block;font-size:15px;color:var(--soft);margin-top:2px}
 /* bars */
 .bars{display:grid;gap:12px;margin-top:20px}
 .bar{display:grid;grid-template-columns:minmax(7em,12em) minmax(0,1fr) auto;gap:14px;align-items:center;font-size:15px}
@@ -283,7 +298,7 @@ table{font-size:13px}
 <body>
 
 <header class="top"><div class="wrap">
-<div class="me">Steve Wikeley <span>· AI product case studies</span></div>
+<a class="me" href="#home" data-t="home">Steve Wikeley <span>· AI product case studies</span></a>
 <nav class="tabs" aria-label="Case studies">
 <a href="#agent-to-filters" data-t="agent-to-filters">Agent pilot to AI filters</a>
 <a href="#jd-parser" data-t="jd-parser">JD parser evals</a>
@@ -294,6 +309,49 @@ table{font-size:13px}
 
 
 <main>
+<!-- ================= HOME ================= -->
+<section class="case" id="c-home" aria-label="About Steve Wikeley">
+<div class="band hero"><div class="wrap">
+<div>
+<div class="kicker">Product Manager, AI Products and Search · Beamery · Devon, UK</div>
+<h1>I turn AI search and matching into products recruiters trust and customers can switch on.</h1>
+<p class="lead">I'm a product manager at Beamery, where I own the CRM, Beamery's primary product, and lead its AI search and matching work. I've spent more than ten years in product, and came into it through UX design. Before Beamery I co-founded Mo.work, where I led product and design.</p>
+<div class="facts">
+<div class="key"><b>10+ years</b><span>in product, after starting in UX design</span></div>
+<div><b>2021</b><span>joined Beamery; now Product Manager, AI Products and Search</span></div>
+<div><b>5</b><span>AI product case studies, from agents to evals</span></div>
+<div><b>Remote</b><span>based in Devon, UK</span></div>
+</div>
+</div>
+<div class="panel">
+<h3>Five case studies</h3>
+<p class="soft small">AI search, matching and agents at Beamery, 2025–2027. Customers anonymised by sector.</p>
+<ol class="clist">
+<li><a href="#agent-to-filters"><span class="n">01</span><span><b>Agent pilot to AI filters</b><span>Split a sourcing agent into AI in the filters and an MCP: from 2 to 42 customers able to use it.</span></span></a></li>
+<li><a href="#jd-parser"><span class="n">02</span><span><b>JD parser evals</b><span>An eval that showed the model was fine and the taxonomy lost 73% of the skill signal.</span></span></a></li>
+<li><a href="#talent-match"><span class="n">03</span><span><b>Talent Match 2.0</b><span>Rebuilt candidate matching with Legal and Data Science: 2.4% to 10.9% of jobs with a progressed person in the top 10, offline.</span></span></a></li>
+<li><a href="#unified-search"><span class="n">04</span><span><b>Unified search</b><span>Hard filters plus AI ranking, now the one search engine behind sourcing, applicant review and the MCP.</span></span></a></li>
+<li><a href="#mcp-pilot"><span class="n">05</span><span><b>MCP pilot</b><span>Eight customer conversations, six AI front doors, and a pilot planned backwards from security approval.</span></span></a></li>
+</ol>
+</div>
+</div></div>
+
+<div class="band sec" id="h-now"><div class="wrap">
+<div><div class="lab">Now</div><h2>Owning the CRM, Beamery's primary product</h2></div>
+<div>
+<p>I joined Beamery in September 2021 as a contractor to rebuild a failing business line, became Senior Design Manager, then moved back into product. Today I own the CRM and lead its AI search and matching.</p>
+<p>That work covers the five case studies on this site: moving our sourcing agent's AI into recruiters' filters, building evals for the job description parser, rebuilding Talent Match, unifying search across the product and taking Beamery into customers' own AI assistants through an MCP.</p>
+</div></div></div>
+
+<div class="band sec" id="h-career"><div class="wrap">
+<div><div class="lab">Career</div><h2>Ten years in product, by way of UX design</h2></div>
+<div class="tl">
+<div class="key"><span class="when">Sep 2021 – now</span><b>Beamery</b> – Product Manager, AI Products and Search. Joined as a contractor, then Senior Design Manager, then product.</div>
+<div><span class="when">2015 – 2019</span><b>Mo.work</b> – Co-founder, Head of Product and Design</div>
+<div><span class="when">Contract roles</span><b>Prolific, Curio and Alva Health</b></div>
+</div>
+</div></div>
+</section>
 <!-- ================= CASE 1 ================= -->
 <section class="case" id="c-agent-to-filters" aria-label="Agent pilot to AI assisted filters">
 <div class="band hero"><div class="wrap">
@@ -1408,14 +1466,14 @@ table{font-size:13px}
 
 <script>
 {
-const ids=['agent-to-filters','jd-parser','talent-match','unified-search','mcp-pilot'];
-const map={r:'agent-to-filters',j:'jd-parser',t:'talent-match',u:'unified-search',m:'mcp-pilot'};
+const ids=['home','agent-to-filters','jd-parser','talent-match','unified-search','mcp-pilot'];
+const map={h:'home',r:'agent-to-filters',j:'jd-parser',t:'talent-match',u:'unified-search',m:'mcp-pilot'};
 function show(){
   let h=location.hash.slice(1);
   let c=ids.includes(h)?h:(map[h.charAt(0)]&&h.charAt(1)==='-'?map[h.charAt(0)]:null);
   if(!c)c=ids[0];
   for(const id of ids){document.getElementById('c-'+id).classList.toggle('on',id===c)}
-  for(const a of document.querySelectorAll('.tabs a')){if(a.dataset.t===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+  for(const a of document.querySelectorAll('.tabs a,a.me')){if(a.dataset.t===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
   if(ids.includes(h))window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',show);show();
