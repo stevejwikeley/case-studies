@@ -198,6 +198,11 @@ td.n:last-child,th.n:last-child{padding-right:0}
 .cols div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:6px;font-size:14px}
 .cols i{display:block;width:60%;max-width:40px;background:#cfcfcb;transform-origin:bottom;animation:rise .8s ease-out both}
 .cols i.on{background:var(--ink)}
+.cols{position:relative}
+.cols .trend{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.cols .hol{position:relative;cursor:help;font-size:16px;line-height:1}
+.cols .hol::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);width:max-content;max-width:200px;background:var(--ink);color:#fff;font-size:12px;line-height:1.4;padding:6px 8px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:2}
+.cols .hol:hover::after,.cols .hol:focus::after{opacity:1}
 @keyframes rise{from{transform:scaleY(0)}}
 .colx{display:flex;gap:14px;font-size:12px;color:var(--soft);margin-top:8px}.colx span{flex:1;text-align:center}
 .split{display:flex;height:24px;margin-top:16px}
@@ -413,10 +418,11 @@ table{font-size:13px}
 <div><div class="lab">Discovery</div><h2>The traces said: keep the filters, fix the reach</h2>
 <p class="soft">I exported every agent trace, stitched them into 792 conversations from 127 users at 5 companies, diffed every filter edit and joined it to product analytics.</p></div>
 <div>
-<div class="flow" aria-label="From conversation to action">
+<div class="flow" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr))" aria-label="From conversation to action">
 <div class="st"><b class="num">604</b><span>real conversations in the pilot</span></div><div class="ar">→</div>
 <div class="st"><b class="num">82%</b><span>got a generated strategy</span></div><div class="ar">→</div>
 <div class="st hot"><b class="num">45%</b><span>of those were edited</span></div><div class="ar">→</div>
+<div class="st"><b class="num">5%</b><span>edited the filters or search in natural language</span></div><div class="ar">→</div>
 <div class="st ok"><b class="num">66%</b><span>resulted in outreach</span></div>
 </div>
 <h3 style="margin:28px 0 12px">What recruiters changed: removals vs additions, by field</h3>
@@ -525,12 +531,13 @@ table{font-size:13px}
 <div class="evgrid">
 <div class="evc">
 <h3>Early read: one Wave 1 customer took off</h3>
-<p class="soft small">Weekly role filters added at one customer, before and after limited availability went live (black).</p>
-<div class="cols" aria-label="Weekly role filters added: 4, 0, 0, 22, then 220, 192, 70 and 268 after launch">
-<div><span class="num">4</span><i style="height:1.5%"></i></div><div><span class="num">0</span><i style="height:0"></i></div><div><span class="num">0</span><i style="height:0"></i></div><div><span class="num">22</span><i style="height:8%"></i></div>
-<div><span class="num">220</span><i class="on" style="height:82%"></i></div><div><span class="num">192</span><i class="on" style="height:72%"></i></div><div><span class="num">70</span><i class="on" style="height:26%"></i></div><div><span class="num">268</span><i class="on" style="height:100%"></i></div>
+<p class="soft small">Weekly role filters added at one customer, before and after limited availability went live (black). Dashed pink line = linear trend.</p>
+<div class="cols" aria-label="Weekly role filters added: 22, then 220, 192, 70 and 268 after launch, with a rising linear trend from about 86 to about 223">
+<svg class="trend" aria-hidden="true"><line x1="9%" y1="67.9%" x2="91%" y2="16.9%" stroke="var(--g)" stroke-width="2" stroke-dasharray="6 4"/></svg>
+<div><span class="num">22</span><i style="height:8%"></i></div>
+<div><span class="num">220</span><i class="on" style="height:82%"></i></div><div><span class="num">192</span><i class="on" style="height:72%"></i></div><div><span class="hol" tabindex="0" role="img" aria-label="Thanksgiving week: US holiday, so fewer recruiters were searching" data-tip="Thanksgiving week: US holiday, so fewer recruiters were searching">🦃</span><span class="num">70</span><i class="on" style="height:26%"></i></div><div><span class="num">268</span><i class="on" style="height:100%"></i></div>
 </div>
-<div class="colx"><span>27 Sep</span><span>4 Oct</span><span>11 Oct</span><span>18 Oct</span><span>25 Oct</span><span>1 Nov</span><span>8 Nov</span><span>15 Nov</span></div>
+<div class="colx"><span>18 Oct</span><span>25 Oct</span><span>1 Nov</span><span>8 Nov</span><span>15 Nov</span></div>
 <div class="kp"><div><b>753</b><span>role filters added, up from 22</span></div><div><b>78%</b><span>of all role-filter adds across customers</span></div><div><b>20% vs 18%</b><span>empty results, vs all customers: AI didn't make them worse</span></div></div>
 <p class="small">Honest caveat: usage came from 5 users, and two drove half the page views. Analytics couldn't yet tell AI filters from manual ones, so I specified dedicated tracking before GA.</p>
 <p class="src">Source: product analytics, 27 Oct – 23 Nov 2026 vs the 4 weeks before.</p>
