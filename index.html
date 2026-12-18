@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Steve Wikeley case studies</title>
+<meta name="claude:search" content="A product management portfolio with five case studies about AI search, matching and MCP in a recruiting CRM. Each case runs from problem, assumptions and discovery through concept testing, delivery, go-to-market and evaluation, with charts, diagrams and product mock-ups. Swiss-style white pages in black type with small pink and yellow marks, one reading column per case, switched by numbered tabs.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: a product portfolio read by interviewers, scanned in minutes
+   IDEA Swiss case file, single focus: one reading column, section numbers hanging in the margin
+   PICTURE each case opens on its headline chart; shapes in the charts and markers carry meaning
+   COLOUR white, ink #0a0a0a, greys; pink #ff2e93 = the new or AI part; yellow #ffe600 = highlighter only
+   TYPE Inter Tight 500/600 display, Inter body, Gridnik Regular for section numbers only
+   LAYOUT 200px number column + 800px reading column; heavy rule opens every section */
+@font-face{font-family:Gridnik;src:url(fonts/FoundryGridnik-Regular.ttf) format('truetype');font-weight:400;font-display:swap}
+:root{color-scheme:light;--ink:#0a0a0a;--bg:#fff;--soft:#5c5c5c;--line:#e4e4e0;--card:#f4f4f1;--g:#ff2e93;--gd:#0a0a0a;--o:#0a0a0a;--y:#ffe600;--mist:transparent;--om:transparent;
+--dsp:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;--hl:linear-gradient(transparent 60%,var(--y) 60% 92%,transparent 92%)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--dsp);font-weight:600;letter-spacing:-.03em;line-height:1.04;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5.2vw,74px);letter-spacing:-.04em;line-height:.98}
+h2{font-size:clamp(30px,3.4vw,46px)}
+h3{font-size:20px;line-height:1.2;letter-spacing:-.02em}
+p{margin:0 0 14px;max-width:70ch}
+a{color:inherit}
+.band{padding:0 max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.soft{color:var(--soft)}.small{font-size:14px}
+.num{font-family:var(--dsp);font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* header */
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 32px;padding:14px max(4vw,16px);max-width:none}
+.me{font-family:var(--dsp);font-weight:600;font-size:19px;letter-spacing:-.02em;margin-right:auto}
+.me span{font-family:Inter,Arial,sans-serif;font-weight:400;font-size:14px;color:var(--soft);letter-spacing:0;margin-left:6px}
+.tabs{display:flex;flex-wrap:wrap;gap:2px;counter-reset:tab}
+.tabs a{counter-increment:tab;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;color:var(--ink);text-decoration:none;font-weight:500;font-size:14px}
+.tabs a::before{content:counter(tab);font-family:Gridnik,monospace;font-size:12px;color:var(--soft)}
+.tabs a:hover{background:var(--card)}
+.tabs a[aria-current=page]{background:var(--ink);color:#fff}
+.tabs a[aria-current=page]::before{color:var(--g)}
+
+/* case, hero */
+.case{display:none;counter-reset:sec}.case.on{display:block}
+.hero{padding-top:clamp(56px,8vw,112px);padding-bottom:clamp(48px,6vw,96px)}
+.hero .wrap,.sec .wrap{display:grid;grid-template-columns:200px minmax(0,800px);column-gap:clamp(24px,5vw,72px)}
+.hero .wrap{grid-template-areas:"n h" "k l" ". p" ". f"}
+.hero .wrap>div:first-child{display:contents}
+.hero .wrap::before,.sec .wrap::before{max-height:fit-content;font-family:Gridnik,monospace;font-weight:400;font-size:88px;line-height:.8;letter-spacing:-5px;justify-self:start;align-self:start;padding:24px 0 4px;background:var(--hl);background:linear-gradient(transparent 82%,var(--y) 82% 97%,transparent 97%)}
+.hero .wrap::before{grid-area:n;padding-top:6px}
+#c-agent-to-filters .hero .wrap::before{content:"01"}
+#c-jd-parser .hero .wrap::before{content:"02"}
+#c-talent-match .hero .wrap::before{content:"03"}
+#c-unified-search .hero .wrap::before{content:"04"}
+#c-mcp-pilot .hero .wrap::before{content:"05"}
+.kicker{grid-area:k;font-size:14px;color:var(--soft);padding-top:8px}
+.hero h1{grid-area:h;margin-bottom:32px}
+.lead{grid-area:l;font-size:20px;line-height:1.55;color:#2b2b2b;max-width:44em;margin-bottom:0}
+.hero .panel{grid-area:p;margin:56px 0}
+.facts{grid-area:f;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px}
+.facts div{border-top:4px solid var(--ink);padding-top:16px}
+.facts b{display:block;font-family:var(--dsp);font-weight:500;letter-spacing:-.035em;font-size:clamp(40px,5vw,64px);line-height:1}
+.facts span{display:block;font-size:15px;color:var(--soft);margin-top:8px}
+.facts div.key b{background:var(--hl);display:inline;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.facts div.key span{margin-top:12px}
+.panel{border-top:4px solid var(--ink);padding-top:16px}
+.panel h3{font-family:Inter,Arial,sans-serif;font-size:15px;font-weight:600;letter-spacing:0;margin-bottom:2px}
+.toc{display:flex;flex-wrap:wrap;gap:4px;margin-top:32px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
+.toc a{color:var(--soft);text-decoration:none;padding:4px 8px}
+.toc a:hover{background:var(--ink);color:#fff}
+
+/* sections */
+.sec{counter-increment:sec;padding-bottom:clamp(64px,9vw,120px)}
+.sec .wrap>*{grid-column:2}
+.sec .wrap::before{grid-column:1;grid-row:1 / span 30;font-size:72px;letter-spacing:-4px}
+#c-agent-to-filters .sec .wrap::before{content:"1." counter(sec)}
+#c-jd-parser .sec .wrap::before{content:"2." counter(sec)}
+#c-talent-match .sec .wrap::before{content:"3." counter(sec)}
+#c-unified-search .sec .wrap::before{content:"4." counter(sec)}
+#c-mcp-pilot .sec .wrap::before{content:"5." counter(sec)}
+.sec .wrap::after{content:"";grid-column:1;grid-row:1 / span 30;align-self:start;justify-self:start;margin:118px 0 0 2px;width:18px;height:18px;background:var(--g)}
+.sec .wrap>:first-child{border-top:4px solid var(--ink);padding-top:20px;margin-bottom:32px}
+.sec .lab{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:18px}
+.ev .wrap>.lab{margin-bottom:0;padding-bottom:18px}
+.sec h2{margin-bottom:18px}
+.sec ul{margin:0 0 14px;padding-left:20px;list-style:square}.sec li{margin-bottom:8px;max-width:66ch}.sec li::marker{color:var(--g)}
+/* section glyphs: shape hints at what the section is */
+[id$="-problem"] .wrap::after{background:transparent;border:2px solid var(--g);border-radius:50%}
+[id$="-assume"] .wrap::after{border-radius:50%;border:2px solid var(--g);background:linear-gradient(90deg,var(--g) 50%,transparent 50%)}
+[id$="-disc"] .wrap::after,[id$="-learn"] .wrap::after{border-radius:50%;background:conic-gradient(var(--g) 0 66%,var(--line) 66% 100%)}
+[id$="-mit"] .wrap::after{background:linear-gradient(135deg,var(--g) 50%,transparent 50%);outline:2px solid var(--g);outline-offset:-2px}
+[id$="-test"] .wrap::after,[id$="-skill"] .wrap::after,[id$="-build"] .wrap::after{background:transparent;border:1px dashed var(--g)}
+[id$="-use"] .wrap::after,[id$="-switch"] .wrap::after{background:linear-gradient(var(--g) 0 0) 0 0/100% 50% no-repeat;border:2px solid var(--g)}
+[id$="-champ"] .wrap::after,[id$="-cases"] .wrap::after,[id$="-plat"] .wrap::after{background:radial-gradient(circle,var(--g) 3px,transparent 3.5px) 0 50%/6px 100%;width:20px}
+[id$="-deliv"] .wrap::after,[id$="-plan"] .wrap::after,[id$="-seq"] .wrap::after{background:linear-gradient(90deg,var(--g) 0 4px,transparent 4px 7px,var(--g) 7px 11px,transparent 11px 14px,var(--g) 14px 18px);height:6px;margin-top:124px}
+[id$="-gtm"] .wrap::after,[id$="-ar"] .wrap::after,[id$="-pilot"] .wrap::after,[id$="-dec"] .wrap::after{background:var(--g);clip-path:polygon(0 100%,50% 0,100% 100%)}
+[id$="-data"] .wrap::after,[id$="-human"] .wrap::after{background:linear-gradient(var(--g) 0 0) 0 100%/5px 30% no-repeat,linear-gradient(var(--g) 0 0) 7px 100%/5px 100% no-repeat,linear-gradient(var(--g) 0 0) 14px 100%/5px 65% no-repeat}
+[id$="-eval"] .wrap::after,[id$="-lessons"] .wrap::after{border-radius:50%}
+
+/* bars */
+.bars{display:grid;gap:12px;margin-top:20px}
+.bar{display:grid;grid-template-columns:minmax(7em,12em) minmax(0,1fr) auto;gap:14px;align-items:center;font-size:15px}
+.bar .tr{height:20px}
+.bar .f{height:100%;background:var(--ink);transform-origin:left;animation:grow .8s cubic-bezier(.2,.8,.2,1) both}
+.bar .f.mute{background:#cfcfcb}
+.bar .f.or,.bar .f.hi{background:var(--g)}
+.bar .num{font-size:17px}
+@keyframes grow{from{transform:scaleX(0)}}
+.sq{display:grid;gap:24px;margin-top:24px}
+.sq>div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:18px;align-items:start}
+.sq b{font-family:var(--dsp);font-weight:500;font-size:34px;line-height:1;letter-spacing:-.03em}
+.sq .dots{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 10px}
+.sq .dots i{width:12px;height:12px;background:var(--ink)}
+.sq .dots.hi i{background:var(--g)}
+.sq span{display:block;font-size:13px;color:var(--soft)}
+/* diverging */
+.div{display:grid;gap:12px}
+.drow{display:grid;grid-template-columns:minmax(0,1fr) 9em minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+.drow .l{display:flex;justify-content:flex-end;align-items:center;gap:10px}
+.drow .r{display:flex;align-items:center;gap:10px}
+.drow .lb{text-align:center;font-weight:500}
+.drow i{display:block;height:18px}
+.drow .l i{background:var(--o)}.drow .r i{background:var(--g)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--soft);margin-top:12px}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:0}
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px}
+.flow .ar{display:none}
+.flow .st{border-top:2px solid var(--ink);padding-top:12px}
+.flow .st b{display:flex;align-items:center;gap:8px;font-family:var(--dsp);font-weight:600;font-size:19px;letter-spacing:-.02em;line-height:1.2;margin-bottom:4px}
+.flow .st b.num{font-size:34px;font-weight:500}
+.flow .st span{font-size:14px;color:var(--soft)}
+.flow .st.ok b::after{content:"";flex:none;width:9px;height:9px;background:var(--g)}
+.flow .st.hot{border-top-color:var(--g)}
+.flow .st.hot b::after{content:"";flex:none;width:9px;height:9px;border:1.5px solid var(--g)}
+/* timeline */
+.tl{display:grid;border-left:1px solid var(--ink);margin-left:6px}
+.tl div{position:relative;padding:0 0 18px 24px}
+.tl div::before{content:"";position:absolute;left:-6px;top:6px;width:11px;height:11px;background:var(--bg);border:1px solid var(--ink)}
+.tl div.key::before{background:var(--g);border-color:var(--g)}
+.tl b{font-weight:600}
+.tl .when{display:block;font-size:13px;color:var(--soft)}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;font-size:13px;color:var(--soft);border-bottom:1px solid var(--ink);padding-top:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:14px;padding-right:24px}
+td.n:last-child,th.n:last-child{padding-right:0}
+/* risk and status markers: full, half and empty circles */
+.tag{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:500;white-space:nowrap}
+.tag::before{content:"";flex:none;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink);box-sizing:border-box}
+.tag.x::before{background:var(--ink)}
+.tag.k::before{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+.quote{font-family:var(--dsp);font-weight:500;font-size:clamp(22px,2.4vw,30px);line-height:1.2;letter-spacing:-.025em;margin:36px 0;max-width:30em}
+.quote .small{display:block;margin-top:10px;font-family:Inter,Arial,sans-serif;letter-spacing:0;font-weight:400}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:28px 32px}
+.cards .c{border-top:2px solid var(--ink);padding-top:12px}
+.cards .c b{display:block;font-family:var(--dsp);font-weight:600;font-size:19px;letter-spacing:-.02em;margin-bottom:4px}
+.cards .c p{font-size:15px;margin:0;color:var(--soft)}
+.callout{border-top:1px solid var(--line);padding-top:16px;margin-top:28px;font-size:18px;line-height:1.55}
+.callout b{background:var(--hl);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.note{font-size:13px;color:var(--soft);margin-top:12px}
+
+/* evidence */
+.evgrid{display:grid;gap:64px}
+.evc{border-top:2px solid var(--ink);padding-top:18px}
+.evc h3{margin-bottom:4px}
+.src{font-size:13px;color:var(--soft);margin-top:12px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:20px;margin:18px 0}
+.kp div b{display:block;font-family:var(--dsp);font-size:34px;font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.kp div span{font-size:13px;color:var(--soft)}
+.cols{display:flex;align-items:flex-end;gap:14px;height:220px;margin-top:24px;border-bottom:2px solid var(--ink)}
+.cols div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:6px;font-size:14px}
+.cols i{display:block;width:60%;max-width:40px;background:#cfcfcb;transform-origin:bottom;animation:rise .8s ease-out both}
+.cols i.on{background:var(--ink)}
+@keyframes rise{from{transform:scaleY(0)}}
+.colx{display:flex;gap:14px;font-size:12px;color:var(--soft);margin-top:8px}.colx span{flex:1;text-align:center}
+.split{display:flex;height:24px;margin-top:16px}
+.split i{display:block;height:100%}
+.vt{margin-top:16px}
+.vt .r{display:grid;grid-template-columns:minmax(9em,15em) minmax(0,1fr) 7em;gap:12px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.vt .t{position:relative;height:18px}
+.vt .t::before{content:"";position:absolute;left:0;right:0;top:8px;height:1px;background:var(--line)}
+.vt .t .s{position:absolute;top:8px;height:2px}
+.vt .t .d{position:absolute;top:3px;width:12px;height:12px;border-radius:50%;margin-left:-6px}
+.vt .num2{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13px}
+.sortb{display:flex;flex-wrap:wrap;gap:0;margin-top:14px}
+.sortb button{font:inherit;font-size:14px;min-height:44px;padding:0 16px;border:1px solid var(--ink);margin-left:-1px;background:var(--bg);color:var(--ink);cursor:pointer}
+.sortb button[aria-pressed=true]{background:var(--ink);color:#fff}
+
+/* mock-ups */
+.mock,.expl,.sc{border:2px solid var(--ink);padding:24px;font-size:14px;background:var(--bg)}
+.mock{max-width:640px}
+.mock .bar2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.mock .seg{display:flex;border:2px solid var(--ink)}
+.mock .seg button{font:inherit;font-weight:500;min-height:40px;padding:0 16px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.mock .seg button+button{border-left:2px solid var(--ink)}
+.mock .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.mock .fl{border-top:1px solid var(--line);padding:12px 0 6px}
+.mock .fl b{display:block;font-size:12px;color:var(--soft);font-weight:500;margin-bottom:8px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border:1px solid #d6d6d2;margin:0 4px 6px 0;font-size:13px;background:var(--bg)}
+.chip.ai::before{content:"";width:7px;height:7px;background:var(--g);flex:none}
+.chip.not{border-color:var(--ink)}
+.chip.not::before{content:"";width:7px;height:7px;border:1.5px solid var(--ink);border-radius:50%;box-sizing:border-box;flex:none}
+.chip[hidden]{display:none}
+.chip.more{border:1px dashed #9a9a96;cursor:pointer;font:inherit;font-size:13px;color:var(--ink)}
+.mock .cl .chip{animation:chipin .2s ease-out both}
+@keyframes chipin{from{opacity:0}}
+.afp-hint{font-size:13px;color:var(--soft);margin:0 0 6px}
+.expl{max-width:540px}
+.expl .hd{display:flex;justify-content:space-between;gap:12px;margin-bottom:14px}
+.expl .rk{font-family:var(--dsp);font-weight:500;font-size:34px;letter-spacing:-.03em}
+.expl .g{display:grid;grid-template-columns:8em minmax(0,1fr);gap:8px;align-items:center;margin-bottom:6px}
+.expl .g i{display:block;height:10px;background:var(--g)}
+.expl .g i.neg{background:var(--ink)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:0 32px}
+.feat div{border-top:1px solid var(--line);padding:10px 0;font-size:15px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.feat div.x span:first-child{color:var(--soft);text-decoration:line-through;text-decoration-thickness:1px}
+.hub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:center}
+.hub .core{background:var(--ink);color:#fff;padding:20px}
+.hub .core b{display:block;font-family:var(--dsp);font-size:20px;font-weight:600;margin-bottom:8px}
+.hub .core div{border-top:1px solid rgba(255,255,255,.25);padding:8px 0;font-size:14px}
+.hub .side{display:grid;gap:10px}
+.hub .side div{border-top:2px solid var(--ink);padding:8px 0;font-size:14px}
+.hub .side b{display:flex;align-items:center;gap:8px;font-size:15px}
+.hub .side div.ok b::before{content:"";width:8px;height:8px;background:var(--g)}
+.sc{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+.sc .cd{border:1px solid var(--line);padding:10px 12px;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px}
+.sc .cd b{display:block}
+.sc .fp b{display:block;font-size:12px;color:var(--soft);font-weight:500;margin:8px 0 4px}
+.db{display:grid;gap:22px;margin-top:28px}
+.dbr{display:grid;grid-template-columns:minmax(8em,14em) minmax(0,1fr);gap:14px;align-items:center;font-size:15px}
+.dbt{position:relative;height:28px}
+.dbt::before{content:"";position:absolute;left:0;right:0;top:13px;height:1px;background:var(--line)}
+.dbt .seg2{position:absolute;top:13px;height:2px;background:var(--ink)}
+.dbt .d{position:absolute;top:7px;width:14px;height:14px;border-radius:50%;margin-left:-7px}
+.dbt .d.a{background:var(--bg);border:1.5px solid var(--ink)}
+.dbt .d.b{background:var(--g)}
+.dbt .v{position:absolute;top:-16px;font-size:13px;transform:translateX(-50%);white-space:nowrap;font-variant-numeric:tabular-nums}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:16px;margin-top:18px}
+.shots figure{margin:0}
+.shots img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.shots figcaption{font-size:13px;color:var(--soft);margin-top:6px}
+.fd{display:flex;flex-direction:column;margin-top:16px}
+.fd div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:9px 0;font-size:15px}
+.fd div b{font-weight:500}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:32px}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:40px max(4vw,16px) 56px}
+footer .wrap{display:grid;grid-template-columns:200px minmax(0,800px);column-gap:clamp(24px,5vw,72px);font-size:14px;color:var(--soft)}
+footer .wrap span:first-child{color:var(--ink);font-weight:500}
+
+@media(max-width:900px){
+.hero .wrap,.sec .wrap,footer .wrap{grid-template-columns:minmax(0,1fr)}
+.hero .wrap{grid-template-areas:"n" "k" "h" "l" "p" "f"}
+.sec .wrap>*,.sec .wrap::before{grid-column:1}
+.sec .wrap::before{grid-row:auto;font-size:48px;letter-spacing:-3px;margin-bottom:12px}
+.hero .wrap::before{font-size:56px;letter-spacing:-3px;margin-bottom:16px}
+.sec .wrap::after{display:none}
+.kicker{padding:0 0 12px}
+.hub,.sc{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+.facts{grid-template-columns:minmax(0,1fr)}
+.bar{grid-template-columns:minmax(0,1fr) auto}.bar .tr{grid-column:1 / -1;grid-row:2}
+.vt .r{grid-template-columns:minmax(0,1fr) 6em}.vt .t{grid-column:1 / -1;grid-row:2}
+.drow{grid-template-columns:minmax(0,1fr) 6.5em minmax(0,1fr);font-size:13px}
+table{font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+<div class="me">Steve Wikeley <span>· AI product case studies</span></div>
+<nav class="tabs" aria-label="Case studies">
+<a href="#agent-to-filters" data-t="agent-to-filters">Agent pilot to AI filters</a>
+<a href="#jd-parser" data-t="jd-parser">JD parser evals</a>
+<a href="#talent-match" data-t="talent-match">Talent Match 2.0</a>
+<a href="#unified-search" data-t="unified-search">Unified search</a>
+<a href="#mcp-pilot" data-t="mcp-pilot">MCP pilot</a>
+</nav></div></header>
+
+
+<main>
+<!-- ================= CASE 1 ================= -->
+<section class="case" id="c-agent-to-filters" aria-label="Agent pilot to AI assisted filters">
+<div class="band hero"><div class="wrap">
+<div>
+<div class="kicker">Case study 1 · Beamery CRM · 2025–2026</div>
+<h1>The agent belonged in an MCP. The AI belonged inside the workflow.</h1>
+<p class="lead">Our sourcing agent worked, but only about 2 customers could legally use it. I mined 792 real conversations and found the value was in the searches it built, not the chat. So we embedded that AI directly in recruiters' filters, which 20x more Fortune 500 customers could enable, and moved the agent to where enterprises want agents: an MCP inside their own AI assistant. Every pilot customer moved across in 14 days.</p>
+<div class="facts">
+<div><b>792</b><span>agent conversations analysed</span></div>
+<div><b>66%</b><span>of generated searches acted on</span></div>
+<div class="key"><b>2 → 42</b><span>customers able to use it</span></div>
+<div><b>14 days</b><span>to retire the agent</span></div>
+</div>
+</div>
+<div class="panel">
+<h3>Customers who could enable the AI search</h3>
+<p class="soft small">The agent needed agentic AI terms; filters only needed the standard AI terms most customers had already signed.</p>
+<div class="sq" role="img" aria-label="Agent pilot: about 2 customers. AI assisted filters: 42 customers.">
+<div><b>~2</b><div><div class="dots" data-n="2"></div><span>Agent pilot</span></div></div>
+<div><b>42</b><div><div class="dots hi" data-n="42"></div><span>AI assisted filters</span></div></div>
+</div>
+<p class="note">One square = one customer.</p>
+<div class="toc"><a href="#r-problem">Problem</a><a href="#r-assume">Assumptions</a><a href="#r-disc">Discovery</a><a href="#r-mit">Mitigations</a><a href="#r-test">Concept testing</a><a href="#r-use">Usability</a><a href="#r-champ">Champions</a><a href="#r-deliv">Delivery</a><a href="#r-gtm">GTM</a><a href="#r-data">Evidence</a><a href="#r-eval">Evaluation</a></div>
+</div>
+</div></div>
+
+<div class="band sec" id="r-problem"><div class="wrap">
+<div><div class="lab">Problem</div><h2>A good agent that almost nobody could switch on</h2></div>
+<div>
+<p>Recruiters at enterprise companies search their own CRM for people to approach. Building a good search is slow: job titles, skills, companies, locations and radius, all set by hand. Our agent took a role in chat and returned ready-made search strategies.</p>
+<p>The demos landed, but procurement didn't. Using an autonomous agent needed a separate legal addendum, so only about 2 live customers could use it. Meanwhile 42 customers had already signed the standard AI terms for LLM features.</p>
+<div class="callout"><b>The real question:</b> which part of the agent creates the value, and where should each part live?</div>
+</div></div></div>
+
+<div class="band sec" id="r-assume"><div class="wrap">
+<div><div class="lab">Assumptions</div><h2>What had to be true, and how sure we were</h2></div>
+<div class="scroll"><table>
+<thead><tr><th>Assumption</th><th>Risk</th><th>How I tested it</th></tr></thead>
+<tbody>
+<tr><td>The value is in the generated filters, not the chat</td><td><span class="tag x">High</span></td><td>Trace analysis of what users kept, edited and acted on</td></tr>
+<tr><td>Recruiters will use AI filters without asking for them</td><td><span class="tag x">High</span></td><td>Concept tests on three prototype versions</td></tr>
+<tr><td>Filter quality matches the agent</td><td><span class="tag k">Medium</span></td><td>Golden dataset eval; precision@10 bar set at the agent's level</td></tr>
+<tr><td>Pilot customers accept losing the agent</td><td><span class="tag k">Medium</span></td><td>Per-customer emails with CSMs; usage data per account</td></tr>
+</tbody></table></div>
+</div></div>
+
+<div class="band sec" id="r-disc"><div class="wrap">
+<div><div class="lab">Discovery</div><h2>The traces said: keep the filters, fix the reach</h2>
+<p class="soft">I exported every agent trace, stitched them into 792 conversations from 127 users at 19 companies, diffed every filter edit and joined it to product analytics.</p></div>
+<div>
+<div class="flow" aria-label="From conversation to action">
+<div class="st"><b class="num">604</b><span>real conversations, Jan–Jun</span></div><div class="ar">→</div>
+<div class="st"><b class="num">82%</b><span>got a generated strategy</span></div><div class="ar">→</div>
+<div class="st hot"><b class="num">45%</b><span>of those were edited</span></div><div class="ar">→</div>
+<div class="st ok"><b class="num">66%</b><span>led to a profile opened or results worked</span></div>
+</div>
+<h3 style="margin:28px 0 12px">What recruiters changed: removals vs additions, by field</h3>
+<div class="div">
+<div class="drow"><div class="l"><span class="num">27</span><i style="width:90%"></i></div><div class="lb">Core skills</div><div class="r"><i style="width:30%"></i><span class="num">9</span></div></div>
+<div class="drow"><div class="l"><span class="num">26</span><i style="width:87%"></i></div><div class="lb">Job titles</div><div class="r"><i style="width:27%"></i><span class="num">8</span></div></div>
+<div class="drow"><div class="l"><span class="num">8</span><i style="width:27%"></i></div><div class="lb">Companies</div><div class="r"></div></div>
+<div class="drow"><div class="l"><span class="num">2</span><i style="width:7%"></i></div><div class="lb">Locations</div><div class="r"><i style="width:57%"></i><span class="num">17</span></div></div>
+</div>
+<div class="legend"><span><i style="background:var(--o)"></i>Remove-only edits</span><span><i style="background:var(--g)"></i>Add-only edits</span></div>
+<p style="margin-top:16px">The pattern in one line: the AI was <b>too clever on precision and too timid on reach</b>. Users stripped generic skills and adjacent job titles, then added the sites and radius they knew. The data also exposed a real bug: one customer's own company kept appearing in its "ideal companies" list.</p>
+<p style="margin-top:12px">Two conclusions followed. <b>The AI belonged inside the workflow</b>: recruiters already live in the filter panel, so that's where the generated search should appear. <b>The agent belonged in an MCP</b>: enterprises were adopting Claude, Copilot and Gemini under their own AI governance, so agentic search should run there, not in a chat window inside our product.</p>
+<p class="soft small">A 12-person survey agreed: useful but fragile ("when it works, it works"), NPS about −25 on a small sample, latency named again and again, and 10 of 12 had intake notes they couldn't give the agent.</p>
+</div></div></div>
+
+<div class="band sec" id="r-mit"><div class="wrap">
+<div><div class="lab">Mitigations</div><h2>Designing out the risks before building</h2></div>
+<div class="cards">
+<div class="c"><b>Legal reach</b><p>Phase 1 stays inside the standard AI terms: no agentic behaviour, nothing runs without the recruiter.</p></div>
+<div class="c"><b>Quality regression</b><p>Each rollout wave only proceeds if precision@10 is at or above the agent's level.</p></div>
+<div class="c"><b>Thin job descriptions</b><p>Without a JD, AI is withheld and the panel says "Add a job description to unlock AI".</p></div>
+<div class="c"><b>Trust</b><p>Positioned as an assistive filter feature, not an AI launch. Every value is visible and editable.</p></div>
+<div class="c"><b>Latency</b><p>Filters and results land together, with skeleton results while it builds.</p></div>
+<div class="c"><b>Expectations</b><p>CSMs briefed on what's not in Phase 1 (exclusions, intake notes) so nobody over-promises.</p></div>
+</div>
+</div></div></div>
+
+<div class="band sec" id="r-test"><div class="wrap">
+<div><div class="lab">Solution and concept testing</div><h2>Move the agent's brain into the filter panel</h2>
+<p>One click in Suggested Contacts reads the vacancy and pre-fills role, skills and companies. Recruiters pick how broad to go and edit anything before searching.</p>
+<div class="flow" style="margin:4px 0 16px" aria-label="Where each part of the agent went"><div class="st ok"><b>AI in the workflow</b><span>Generated filters in the panel recruiters already use</span></div><div class="st ok"><b>Agent as MCP</b><span>Agentic search from Claude, Copilot or Gemini</span></div></div>
+<p class="soft small">I tested it with 6 recruiters at 4 enterprise customers (semiconductors, gaming, flexible staffing, biotech). The prototype changed three times during the study.</p></div>
+<div>
+<div class="mock" id="afp" role="group" aria-label="Interactive mock-up of the AI assisted filters panel. Choose Precise, Narrow or Broad to see how the AI suggested filters change.">
+<div class="bar2"><b>Filters · Senior process engineer</b><div class="seg" role="group" aria-label="Search breadth"><button type="button" data-m="precise" aria-pressed="true">Precise</button><button type="button" data-m="narrow" aria-pressed="false">Narrow</button><button type="button" data-m="broad" aria-pressed="false">Broad</button></div></div>
+<p class="afp-hint" id="afp-hint"></p>
+<div class="fl"><b>Job role · AI suggested</b><div class="cl" data-f="role"></div></div>
+<div class="fl"><b>Skills · AI suggested</b><div class="cl" data-f="skill"></div></div>
+<div class="fl"><b>Company · AI suggested</b><div class="cl" data-f="co"></div></div>
+<div class="fl"><b>Location</b><div class="cl" data-f="loc"></div></div>
+</div>
+<p class="note">Illustrative mock-up of the concept, with sample values. Try the three breadth options, and click “more” to open a long list.</p>
+</div></div></div>
+
+<div class="band sec" id="r-use"><div class="wrap">
+<div><div class="lab">Usability</div><h2>What the sessions changed</h2></div>
+<div>
+<div class="scroll"><table>
+<thead><tr><th>Finding</th><th class="n">Evidence</th><th>What changed</th></tr></thead>
+<tbody>
+<tr><td>Five breadth options were too many</td><td class="n">every session</td><td>Cut to three: Precise, Narrow, Broad</td></tr>
+<tr><td>Recruiters didn't find the AI route on their own</td><td class="n">3 of 3 on v1</td><td>Generate and pre-fill without asking</td></tr>
+<tr><td>The "is not" control was missed</td><td class="n">4 of 6 people</td><td>Prioritise include and exclude in one filter</td></tr>
+<tr><td>The job description isn't the real brief</td><td class="n">3 of 4 customers</td><td>Intake notes became the next bet</td></tr>
+<tr><td>They want AI to add to their search, not replace it</td><td class="n">every session</td><td>Measure first-view quality to settle it</td></tr>
+</tbody></table></div>
+<p class="quote">"Maybe five things that the hiring manager really wants out of all that stuff."<br><span class="soft small">Recruiter, on why the job description isn't the brief</span></p>
+<div class="callout"><b>Key insight:</b> widen what a filter can express before getting better at filling it.</div>
+</div></div></div>
+
+<div class="band sec" id="r-champ"><div class="wrap">
+<div><div class="lab">Delivery with champions</div><h2>Pilot customers became the first wave</h2>
+<p>The agent's pilot customers could judge parity best, so they went first. Each wave only moved on when the one before cleared the quality bar.</p></div>
+<div>
+<div class="flow" aria-label="Three rollout waves">
+<div class="st ok"><b>Wave 1 · 5 accounts</b><span>Agent pilot customers plus one keen partner. Judge parity with the agent.</span></div><div class="ar">→</div>
+<div class="st"><b>Wave 2 · 5 accounts</b><span>Engaged accounts, no renewal pressure.</span></div><div class="ar">→</div>
+<div class="st"><b>Wave 3 · 6 accounts</b><span>Renewal-critical. Only after Wave 1 clears precision.</span></div>
+</div>
+<ul style="margin-top:20px">
+<li><b>In by default, opt out</b>: every account had already signed the terms that cover it.</li>
+<li><b>Multi-customer drop-ins</b> in webinar mode (EMEA and Americas slots), three days after each wave went live.</li>
+<li><b>Admins as champions</b>: they forwarded booking links for 30-minute recruiter feedback sessions.</li>
+<li><b>Weekly CSM thread</b>: usage by account, issues, who needs a nudge.</li>
+</ul>
+</div></div></div>
+
+<div class="band sec" id="r-deliv"><div class="wrap">
+<div><div class="lab">Delivery</div><h2>From trace analysis to agent switch-off</h2></div>
+<div class="tl">
+<div><span class="when">Nov 2025 – Jun 2026</span><b>Agent pilot runs</b> with a handful of customers</div>
+<div class="key"><span class="when">Jun 2026</span><b>Trace and survey analysis</b>: the value is in the filters</div>
+<div><span class="when">Aug 2026</span><b>Phase 1 requirements</b>: move generation into the filter panel</div>
+<div><span class="when">Sep 2026</span><b>Concept tests</b> with 6 recruiters, 3 prototype versions</div>
+<div><span class="when">Oct 2026</span><b>Golden dataset QA</b> and team testing in sandbox</div>
+<div class="key"><span class="when">30 Oct 2026</span><b>Limited availability</b>: first users live</div>
+<div class="key"><span class="when">17 Nov 2026</span><b>Decision</b>: retire the agent, move everyone to filters</div>
+<div><span class="when">3 Dec 2026</span><b>Agent switched off</b>; one account kept on until the next release</div>
+</div>
+</div></div>
+
+<div class="band sec" id="r-gtm"><div class="wrap">
+<div><div class="lab">Go-to-market</div><h2>Positioned as better filters, not a new AI product</h2></div>
+<div class="cards">
+<div class="c"><b>Eligibility as the GTM lever</b><p>Targeting customers already on the standard AI terms removed a legal sales cycle entirely.</p></div>
+<div class="c"><b>Cohort by renewal</b><p>Beta accounts chosen by active usage and renewal in the next 18 months, so the feature reached renewal conversations.</p></div>
+<div class="c"><b>Retirement comms</b><p>A personal email to every pilot customer, grouped by CSM, CSMs copied and agreed on the approach before sending.</p></div>
+<div class="c"><b>Agent reborn as MCP</b><p>A pilot with enterprise customers lets recruiters search and act on their hiring data from their own AI assistant, inside their own AI governance.</p></div>
+<div class="c"><b>Enablement</b><p>CSM brief, in-app guide, FAQ, recorded drop-ins and release notes.</p></div>
+</div>
+</div></div>
+
+<div class="band sec ev" id="r-data"><div class="wrap">
+<div class="lab">Evidence</div><h2>The dashboards and evals behind the decision</h2>
+<p class="soft">Detail to open up when an interviewer asks "how do you know?"</p>
+<div class="evgrid">
+<div class="evc">
+<h3>Early read: one Wave 1 customer took off</h3>
+<p class="soft small">Weekly role filters added at one customer, before and after limited availability went live (black).</p>
+<div class="cols" aria-label="Weekly role filters added: 4, 0, 0, 22, then 220, 192, 70 and 268 after launch">
+<div><span class="num">4</span><i style="height:1.5%"></i></div><div><span class="num">0</span><i style="height:0"></i></div><div><span class="num">0</span><i style="height:0"></i></div><div><span class="num">22</span><i style="height:8%"></i></div>
+<div><span class="num">220</span><i class="on" style="height:82%"></i></div><div><span class="num">192</span><i class="on" style="height:72%"></i></div><div><span class="num">70</span><i class="on" style="height:26%"></i></div><div><span class="num">268</span><i class="on" style="height:100%"></i></div>
+</div>
+<div class="colx"><span>27 Sep</span><span>4 Oct</span><span>11 Oct</span><span>18 Oct</span><span>25 Oct</span><span>1 Nov</span><span>8 Nov</span><span>15 Nov</span></div>
+<div class="kp"><div><b>753</b><span>role filters added, up from 22</span></div><div><b>78%</b><span>of all role-filter adds across customers</span></div><div><b>20% vs 18%</b><span>empty results, vs all customers: AI didn't make them worse</span></div></div>
+<p class="small">Honest caveat: usage came from 5 users, and two drove half the page views. Analytics couldn't yet tell AI filters from manual ones, so I specified dedicated tracking before GA.</p>
+<p class="src">Source: product analytics, 27 Oct – 23 Nov 2026 vs the 4 weeks before.</p>
+</div>
+<div class="evc">
+<h3>Service health: reliable, fast and cheap</h3>
+<div class="kp"><div><b>108 / 108</b><span>generations completed</span></div><div><b>7.8 s</b><span>median generation time</span></div><div><b>~$0.065</b><span>per generation</span></div></div>
+<p class="small" style="margin-top:4px"><b>Gaps in the output</b>, share of generations where a filter came back empty:</p>
+<div class="bars">
+<div class="bar"><span>No nice-to-have skills</span><div class="tr"><div class="f mute" style="width:83%"></div></div><span class="num">83%</span></div>
+<div class="bar"><span>No similar skills</span><div class="tr"><div class="f mute" style="width:16%"></div></div><span class="num">16%</span></div>
+<div class="bar"><span>No 3-star roles</span><div class="tr"><div class="f mute" style="width:15%"></div></div><span class="num">15%</span></div>
+<div class="bar"><span>No required skills</span><div class="tr"><div class="f or" style="width:12%"></div></div><span class="num">12%</span></div>
+<div class="bar"><span>No 5-star companies</span><div class="tr"><div class="f mute" style="width:9%"></div></div><span class="num">9%</span></div>
+</div>
+<p class="small" style="margin-top:12px">Missing required skills (pink) was the gap to fix before GA; nice-to-have skills are often absent from JDs by design.</p>
+<p class="src">Source: generation log export, 24 Nov 2026.</p>
+</div>
+<div class="evc">
+<h3>Blind eval: precision vs recall across two taxonomies</h3>
+<p class="soft small">156 generations on 26 golden vacancies, 3 repeats each. Claude scored all 1,721 distinct vacancy–role pairs from 1 to 5, blind to taxonomy and band; usable = 4 or 5.</p>
+<div class="scroll"><table>
+<thead><tr><th>Precise + Narrow, median</th><th class="n">Old taxonomy</th><th class="n">New taxonomy</th></tr></thead>
+<tbody>
+<tr><td>Usable share</td><td class="n"><b>87.5%</b></td><td class="n">76.5%</td></tr>
+<tr><td>Usable roles per search</td><td class="n">8</td><td class="n"><b>13.5</b></td></tr>
+<tr><td>Overlap between repeats</td><td class="n"><b>71%</b></td><td class="n">55%</td></tr>
+<tr><td>Vacancies under the 70% repeatability bar</td><td class="n">13 of 26</td><td class="n">21 of 26</td></tr>
+</tbody></table></div>
+<p class="small" style="margin-top:12px">Verdict I wrote: dependable as a service and strong at the top of the list, <b>not yet decision-grade for GA</b>. A second run lifted the new taxonomy to 80.9% usable and 77% overlap. The fix: confirm the role before generating.</p>
+</div>
+<div class="evc">
+<h3>What recruiters asked for that no filter could hold</h3>
+<p class="soft small">Requirements typed into the agent's chat with no filter to put them in, by number of conversations.</p>
+<div class="bars">
+<div class="bar"><span>Years of experience</span><div class="tr"><div class="f" style="width:100%"></div></div><span class="num">~45</span></div>
+<div class="bar"><span>CRM or ATS state</span><div class="tr"><div class="f" style="width:44%"></div></div><span class="num">~20</span></div>
+<div class="bar"><span>Exclusions</span><div class="tr"><div class="f" style="width:33%"></div></div><span class="num">~15</span></div>
+<div class="bar"><span>Credentials, language</span><div class="tr"><div class="f" style="width:33%"></div></div><span class="num">~15</span></div>
+<div class="bar"><span>Work arrangement</span><div class="tr"><div class="f" style="width:11%"></div></div><span class="num">~5</span></div>
+</div>
+<p class="small" style="margin-top:12px">This is why the roadmap widened what filters can express (ranges, include and exclude) before tuning the AI further.</p>
+<p class="src">Source: trace analysis of 792 agent conversations, Nov 2025 – Jun 2026.</p>
+</div>
+</div>
+<div class="evc" style="margin-top:20px">
+<h3>Per vacancy: where each taxonomy wins</h3>
+<p class="soft small">Usable share of Precise + Narrow roles. Grey dot = old taxonomy, pink = new. Sort to tell different stories.</p>
+<div class="sortb" role="group" aria-label="Sort vacancies" id="vts"><button type="button" data-s="gap" aria-pressed="true">Old leads most</button><button type="button" data-s="new">New highest</button><button type="button" data-s="vol">Most usable roles gained</button></div>
+<div class="vt" id="vt"></div>
+<p class="src">Source: AI assisted filters evaluation report, 17 Nov 2026. Medians per vacancy.</p>
+</div>
+</div></div>
+
+<div class="band sec" id="r-eval"><div class="wrap">
+<div><div class="lab">Evaluation</div><h2>Measured against the agent, not against nothing</h2></div>
+<div>
+<div class="scroll"><table>
+<thead><tr><th>Measure</th><th>Bar</th></tr></thead>
+<tbody>
+<tr><td>Search precision@10</td><td>At or above the agent's level, or the next wave stops</td></tr>
+<tr><td>Edits per search</td><td>Baseline for Phase 2</td></tr>
+<tr><td>No-results rate</td><td>Tracked from day one</td></tr>
+<tr><td>Generation latency</td><td>Must not feel slower than the agent</td></tr>
+</tbody></table></div>
+<p style="margin-top:16px">Usage backed the switch-off: in one CSM's accounts, recruiters were all choosing calibration and filters, and only one person had used the agent the month before.</p>
+<div class="callout"><b>What I'd do differently:</b> run the trace and usage analysis in month one of the pilot, not month seven. <b>Next:</b> let recruiters hand over intake notes and past hires to build the search, and grow the MCP pilot.</div>
+</div></div></div>
+</section>
+
+<!-- ================= CASE 2 ================= -->
+<section class="case" id="c-jd-parser" aria-label="JD parser evals">
+<div class="band hero"><div class="wrap">
+<div>
+<div class="kicker">Case study 2 · Beamery CRM · 2026</div>
+<h1>An eval that showed the model was fine and the taxonomy was the problem</h1>
+<p class="lead">I built an evaluation for the AI that reads job descriptions. It proved the new parser doubled skills extraction, found that mapping to our taxonomy threw away most of that gain, and later backed a switch to a cheaper model with zero hallucinations.</p>
+<div class="facts">
+<div><b>50</b><span>real vacancies in the eval set</span></div>
+<div class="key"><b>2x</b><span>skills extraction (F1)</span></div>
+<div><b>73%</b><span>of skill signal lost in mapping</span></div>
+<div><b>~8x</b><span>cheaper after the model switch</span></div>
+</div>
+</div>
+<div class="panel">
+<h3>Skills extraction quality (F1, 50 vacancies)</h3>
+<p class="soft small">Exact-match F1 against ground truth. Low in absolute terms because exact string matching is strict; the comparison is what matters.</p>
+<div class="bars" style="margin-top:18px">
+<div class="bar"><span>Old parser</span><div class="tr"><div class="f mute" style="width:50%"></div></div><span class="num">0.08</span></div>
+<div class="bar"><span>New LLM parser</span><div class="tr"><div class="f hi" style="width:100%"></div></div><span class="num">0.16</span></div>
+</div>
+<div class="toc"><a href="#j-problem">Problem</a><a href="#j-assume">Assumptions</a><a href="#j-disc">Discovery</a><a href="#j-mit">Mitigations</a><a href="#j-test">Solution</a><a href="#j-use">Usability</a><a href="#j-champ">Champions</a><a href="#j-deliv">Delivery</a><a href="#j-gtm">GTM</a><a href="#j-data">Evidence</a><a href="#j-eval">Evaluation</a></div>
+</div>
+</div></div>
+
+<div class="band sec" id="j-problem"><div class="wrap">
+<div><div class="lab">Problem</div><h2>Matching is only as good as what we read from the job</h2></div>
+<div><p>Candidate matching ranks people against a vacancy's role and skills. Without reading the job description, matching relied on the job title alone, and an internal review put that at around 10% accuracy.</p>
+<p>We had a new LLM parser, but "it looks better" isn't a launch decision. I needed evidence, and a method we could reuse whenever the model changed.</p></div>
+</div></div>
+
+<div class="band sec" id="j-assume"><div class="wrap">
+<div><div class="lab">Assumptions</div><h2>Three beliefs to test</h2></div>
+<div class="cards">
+<div class="c"><b>The new parser is better</b><p>On both titles and skills, across very different job families.</p></div>
+<div class="c"><b>Better extraction means better matching</b><p>Whatever the parser finds survives into the search.</p></div>
+<div class="c"><b>A model swap is low-risk</b><p>Quality holds when we change models for cost.</p></div>
+</div>
+</div></div>
+
+<div class="band sec" id="j-disc"><div class="wrap">
+<div><div class="lab">Discovery</div><h2>I built the eval myself, with Claude as a labelling assistant</h2></div>
+<div>
+<div class="flow" aria-label="Evaluation method">
+<div class="st"><b>50 vacancies</b><span>Nurses to principal PMs, sewers to analysts</span></div><div class="ar">→</div>
+<div class="st"><b>Ground truth</b><span>Claude drafts 5 titles and all skills; I review and correct</span></div><div class="ar">→</div>
+<div class="st"><b>Score 3 outputs</b><span>Old, new raw, new mapped to taxonomy</span></div><div class="ar">→</div>
+<div class="st ok"><b>Decide</b><span>Best-match titles, F1 for skills</span></div>
+</div>
+<p style="margin-top:16px">Role titles came out roughly level, about 76 out of 100 for every parser, with 38 of 50 vacancies tied. Skills were where the new parser won: it took 30 of 50 vacancies.</p>
+</div></div></div>
+
+<div class="band sec" id="j-mit"><div class="wrap">
+<div><div class="lab">Mitigations</div><h2>Being honest about the eval's limits</h2></div>
+<ul>
+<li><b>LLM-made ground truth</b>: I reviewed it by hand and called it out as a limitation.</li>
+<li><b>Exact string matching</b> undercounts synonyms; semantic matching was the next step.</li>
+<li><b>Run-to-run variance</b>: reran the same JD several times before trusting a single result.</li>
+<li><b>Responsible AI</b>: published an FAQ on accuracy, fairness and human review for customers.</li>
+</ul>
+</div></div>
+
+<div class="band sec" id="j-test"><div class="wrap">
+<div><div class="lab">Solution</div><h2>The surprise: the bottleneck was after the model</h2></div>
+<div>
+<div class="flow" aria-label="Where skill signal is lost">
+<div class="st"><b>Job description</b><span>Raw text</span></div><div class="ar">→</div>
+<div class="st ok"><b>LLM extraction</b><span>Skills found, F1 doubled</span></div><div class="ar">→</div>
+<div class="st hot"><b>Map to taxonomy</b><span>73% of skill signal lost</span></div><div class="ar">→</div>
+<div class="st"><b>Matching</b><span>Sees what's left</span></div>
+</div>
+<div class="callout"><b>So what:</b> a better model alone wouldn't fix matching. This finding fed the case for using raw extracted skills alongside the taxonomy in the matching rebuild (case study 3).</div>
+</div></div></div>
+
+<div class="band sec" id="j-use"><div class="wrap">
+<div><div class="lab">Usability</div><h2>Where recruiters meet the parser</h2></div>
+<div><p>Recruiters never see "the parser". They see a vacancy that calibrates itself from the job description, and later AI assisted filters built from it. When there's no job description, the interface asks for one rather than guessing badly.</p></div>
+</div></div>
+
+<div class="band sec" id="j-champ"><div class="wrap">
+<div><div class="lab">Delivery with champions</div><h2>Engineering owned the second eval</h2></div>
+<div><p>By the second round the method was the team's, not mine. An engineer ran the model comparison and wrote the go recommendation for me to sign off. That's the outcome I wanted: evals as a habit, not a PM side project.</p></div>
+</div></div>
+
+<div class="band sec" id="j-deliv"><div class="wrap">
+<div><div class="lab">Delivery</div><h2>Second round: switch models for cost, with evidence</h2></div>
+<div class="scroll"><table>
+<thead><tr><th>Measure</th><th class="n">Current model</th><th class="n">New model</th></tr></thead>
+<tbody>
+<tr><td>Confirmed hallucinations</td><td class="n">2</td><td class="n"><b>0</b></td></tr>
+<tr><td>Relative cost</td><td class="n">1x</td><td class="n"><b>~1/8</b></td></tr>
+<tr><td>Speed per request</td><td class="n">1x</td><td class="n">~1.5x slower</td></tr>
+<tr><td>Soft-skill and domain recall</td><td class="n">Good</td><td class="n"><b>Better</b></td></tr>
+</tbody></table>
+<p style="margin-top:12px">Decision: <b>go</b> for the regular lane, which isn't latency-sensitive; double concurrency offsets the speed gap. The eval also found a risk in both models: when two roles tie on score, which one gets used is arbitrary.</p></div>
+</div></div>
+
+<div class="band sec" id="j-gtm"><div class="wrap">
+<div><div class="lab">Go-to-market</div><h2>The parser became the gateway to every AI feature</h2></div>
+<div><p>Customers sign one AI addendum that covers the parser and LLM features. That single agreement is what made AI assisted filters and the new search available to 42 customers at once.</p></div>
+</div></div>
+
+<div class="band sec ev" id="j-data"><div class="wrap">
+<div class="lab">Evidence</div><h2>Follow-up study: is the parser deterministic?</h2>
+<p class="soft">When AI assisted filters gave different answers for the same vacancy, I traced it back to the parser. 26 golden vacancies, each created three times, on two separate days: 156 parses.</p>
+<div class="evgrid">
+<div class="evc">
+<h3>26 vacancies by stability and whether the title survives</h3>
+<p class="soft small">Second run, 17 Nov. Stable = same reconciled roles in all 3 repeats.</p>
+<div class="split" role="img" aria-label="12 stable with title, 4 stable never with title, 5 unstable with title, 3 title sometimes, 2 never">
+<i style="width:46.2%;background:var(--g)"></i><i style="width:15.4%;background:var(--o)"></i><i style="width:19.2%;background:color-mix(in srgb,var(--g) 45%,var(--bg))"></i><i style="width:11.5%;background:color-mix(in srgb,var(--o) 45%,var(--bg))"></i><i style="width:7.7%;background:var(--y)"></i>
+</div>
+<div class="legend" style="display:grid;gap:6px"><span><i style="background:var(--g)"></i>12 stable, title always kept</span><span><i style="background:var(--o)"></i>4 stable but title never kept: the quiet failure</span><span><i style="background:color-mix(in srgb,var(--g) 45%,var(--bg))"></i>5 unstable, title always kept</span><span><i style="background:color-mix(in srgb,var(--o) 45%,var(--bg))"></i>3 unstable, title sometimes kept</span><span><i style="background:var(--y)"></i>2 unstable, title never kept</span></div>
+<p class="small" style="margin-top:12px">A repeat test alone would call the black group reliable: same answer every time, but never the role advertised (Financial Analyst, Senior Data Analyst and similar).</p>
+</div>
+<div class="evc">
+<h3>The numbers</h3>
+<div class="scroll"><table>
+<thead><tr><th>Measure</th><th class="n">13 Nov</th><th class="n">17 Nov</th></tr></thead>
+<tbody>
+<tr><td>Identical reconciled roles, all 3 repeats</td><td class="n">16 of 26</td><td class="n">16 of 26</td></tr>
+<tr><td>Parses keeping the vacancy title</td><td class="n">65%</td><td class="n">72%</td></tr>
+<tr><td>Same extraction, different reconciliation</td><td class="n">1 of 14</td><td class="n">1 of 15</td></tr>
+<tr><td>Skill agreement between repeats</td><td class="n">0.61</td><td class="n">0.62</td></tr>
+</tbody></table></div>
+<p class="small" style="margin-top:12px"><b>Finding:</b> instability comes from extraction, not reconciliation. For some JDs the LLM returns the job's duties instead of role titles. Fixing calibration to the vacancy title lifted the filters' repeat overlap from about 26% to 55–60%.</p>
+<p class="small"><b>What changed:</b> a title check in the release criteria, and recruiters confirm the role before suggestions run.</p>
+</div>
+</div>
+</div></div>
+
+<div class="band sec" id="j-eval"><div class="wrap">
+<div><div class="lab">Evaluation</div><h2>What I'd tell a team starting evals</h2></div>
+<div><ul>
+<li>Start with 50 real examples and a spreadsheet. You don't need a platform.</li>
+<li>Score every stage of the pipeline, not just the model.</li>
+<li>Write the decision rule before you look at the results.</li>
+</ul>
+<div class="callout"><b>What I'd do differently:</b> get human-validated labels and semantic skill matching in from the start.</div></div>
+</div></div>
+</section>
+
+<!-- ================= CASE 3 ================= -->
+<section class="case" id="c-talent-match" aria-label="Talent Match 2.0">
+<div class="band hero"><div class="wrap">
+<div>
+<div class="kicker">Case study 3 · Beamery CRM · 2026–2027</div>
+<h1>Rebuilding candidate matching so recruiters can trust and explain it</h1>
+<p class="lead">A year of small tweaks to our matching model came back flat. I made the case for a full rebuild, then worked with Data Science and Legal to choose every input feature. In offline tests on 8 pilot customers' data, the model more than doubled the right people in the top 20.</p>
+<div class="facts">
+<div><b>4</b><span>incremental experiments, all flat</span></div>
+<div class="key"><b>2.4% → 10.9%</b><span>jobs with a later-progressed person in the top 10 (offline)</span></div>
+<div><b>44</b><span>features, each risk-rated with Legal</span></div>
+<div><b>80+</b><span>customers affected</span></div>
+</div>
+</div>
+<div class="panel">
+<h3>Legal-approved model vs production (offline, sourcing)</h3>
+<p class="soft small">127 jobs across 8 pilot customers. Ring = today's model, pink = the new model.</p>
+<div class="db" id="dumb" style="margin-top:26px"></div>
+<div class="toc"><a href="#t-problem">Problem</a><a href="#t-assume">Assumptions</a><a href="#t-disc">Discovery</a><a href="#t-mit">Mitigations</a><a href="#t-test">Solution</a><a href="#t-use">Usability</a><a href="#t-champ">Champions</a><a href="#t-deliv">Delivery</a><a href="#t-gtm">GTM</a><a href="#t-data">Evidence</a><a href="#t-human">Human evals</a><a href="#t-eval">Evaluation</a></div>
+</div>
+</div></div>
+
+<div class="band sec" id="t-problem"><div class="wrap">
+<div><div class="lab">Problem</div><h2>The right people weren't at the top, and stars explained nothing</h2></div>
+<div>
+<p>A person who later progresses for a job appeared in the top 10 for only <b>2.4%</b> of jobs. Hires averaged 3.5 stars; 5-star candidates often didn't progress.</p>
+<p>Recruiters thought the model read the whole profile. It read current title, company, location and declared skills. That gap undermined trust, and with AI audits now part of enterprise procurement, a score we couldn't explain was a commercial risk too.</p>
+</div></div></div>
+
+<div class="band sec" id="t-assume"><div class="wrap">
+<div><div class="lab">Assumptions</div><h2>Ranked by how much they'd change what we build</h2></div>
+<div class="scroll"><table>
+<thead><tr><th>Assumption</th><th>Confidence</th></tr></thead>
+<tbody>
+<tr><td>Recruiters trust grouped explanations more than stars</td><td><span class="tag x">Low</span></td></tr>
+<tr><td>Offline gains turn into recruiters acting on the top 10</td><td><span class="tag k">Medium</span></td></tr>
+<tr><td>Customers' legal teams accept the features as audit-grade</td><td><span class="tag k">Medium</span></td></tr>
+<tr><td>The model is fair across groups when measured online</td><td><span class="tag x">Low</span></td></tr>
+<tr><td>Production can compute features fast enough</td><td><span class="tag k">Medium</span></td></tr>
+</tbody></table></div>
+</div></div>
+
+<div class="band sec" id="t-disc"><div class="wrap">
+<div><div class="lab">Discovery</div><h2>Knowing when to stop iterating</h2></div>
+<div>
+<div class="cards">
+<div class="c"><b>Role + skills vector</b><p>Flat</p></div>
+<div class="c"><b>Inferred-skills gate</b><p>No gain; penalised good profiles. Not shipped.</p></div>
+<div class="c"><b>Adjustable weightings</b><p>Within noise</p></div>
+<div class="c"><b>Seniority from title</b><p>Made stars worse</p></div>
+</div>
+<p style="margin-top:16px">The business view was that a refreshed taxonomy would lift match quality. My human-rated test showed it didn't (see Human evals). A golden dataset also showed the current model was already at the ceiling of its inputs. The signal that predicts progression sat in data it ignored: past titles, the job description and engagement. That's when I wrote the bet for a rebuild.</p>
+<p class="soft small">Changing retrieval or ranking alone gave a fraction of the gain (3.5% and 7.8% hit rate). Together: 10.9%. So they ship together.</p>
+</div></div></div>
+
+<div class="band sec" id="t-mit"><div class="wrap">
+<div><div class="lab">Mitigations</div><h2>Every feature went through Legal before it went into the model</h2>
+<p>Features that could stand in for age, sex, disability or past bias were removed, even when they helped accuracy.</p></div>
+<div>
+<div class="feat" aria-label="Feature groups kept and removed">
+<div class="k"><span>Skills match</span><span class="tag k">Kept · 26%</span></div>
+<div class="k"><span>Title match</span><span class="tag k">Kept · 20%</span></div>
+<div class="k"><span>Engagement</span><span class="tag k">Kept · 13%</span></div>
+<div class="k"><span>Keyword overlap</span><span class="tag k">Kept · 11%</span></div>
+<div class="k"><span>Job ad vs past titles</span><span class="tag k">Kept · 11%</span></div>
+<div class="k"><span>Recent titles (no duration)</span><span class="tag k">Kept · 7%</span></div>
+<div class="k"><span>Level fit only</span><span class="tag k">Kept · 6%</span></div>
+<div class="k"><span>Field of study</span><span class="tag k">Kept · 6%</span></div>
+<div class="x"><span>Career gaps and tenure</span><span class="tag x">Removed</span></div>
+<div class="x"><span>Years of experience</span><span class="tag x">Removed</span></div>
+<div class="x"><span>Past outcomes here</span><span class="tag x">Removed</span></div>
+<div class="x"><span>How recruiters decide</span><span class="tag x">Removed</span></div>
+</div>
+<p class="note">Kept shares are each group's part of the model's ranking decisions in sourcing. Location stays a recruiter filter, not a score.</p>
+</div></div></div>
+
+<div class="band sec" id="t-test"><div class="wrap">
+<div><div class="lab">Solution</div><h2>Two stages, shipped together, with reasons instead of stars</h2></div>
+<div>
+<div class="flow" aria-label="Talent Match 2.0 pipeline">
+<div class="st"><b>Role definition</b><span>JD, taxonomy role and skills, or Work Architecture</span></div><div class="ar">→</div>
+<div class="st"><b>Filters first</b><span>Hard requirements, incl. AI assisted filters</span></div><div class="ar">→</div>
+<div class="st ok"><b>Retrieval</b><span>Embeddings over full title history</span></div><div class="ar">→</div>
+<div class="st ok"><b>Learned reranker</b><span>44 legal-approved features</span></div><div class="ar">→</div>
+<div class="st"><b>Explanations</b><span>Plain reasons for and against</span></div>
+</div>
+</div></div></div>
+
+<div class="band sec" id="t-use"><div class="wrap">
+<div><div class="lab">Usability</div><h2>Explanations replace stars</h2>
+<p>Each person gets plain reasons grouped by category, plus what was not considered. Legal approved the approach in principle and asked for a list-level statement of how the list is ordered.</p>
+<p class="soft small">Next: test whether recruiters understand and trust reasons more than stars, on Suggested Contacts and applicant review.</p></div>
+<div>
+<div class="expl" role="img" aria-label="Mock-up of an explanation card showing ranking reasons instead of stars">
+<div class="hd"><div><b>Candidate A</b><br><span class="soft">Ranked against: job description and 6 required skills</span></div><div class="rk">#3</div></div>
+<div class="g"><span>Skills</span><i style="width:85%"></i></div>
+<div class="g"><span>Title fit</span><i style="width:70%"></i></div>
+<div class="g"><span>Engagement</span><i style="width:40%"></i></div>
+<div class="g"><span>Level fit</span><i class="neg" style="width:25%"></i></div>
+<p style="margin:10px 0 0"><b>Strong:</b> 5 of 6 required skills; two recent titles close to the role.<br><b>To consider:</b> role sits one level above current.<br><span class="soft">Not considered: location (used as a filter).</span></p>
+</div>
+<p class="note">Illustrative mock-up with sample values.</p>
+</div></div></div>
+
+<div class="band sec" id="t-champ"><div class="wrap">
+<div><div class="lab">Delivery with champions</div><h2>Legal, Data Science and customers' governance teams</h2></div>
+<div class="cards">
+<div class="c"><b>Legal as co-designers</b><p>Risk-rated every feature with me, rather than reviewing at the end.</p></div>
+<div class="c"><b>Data Science</b><p>Built the offline replay; I wrote requirements and owned the rollout plan and handover.</p></div>
+<div class="c"><b>Customer governance teams</b><p>Walkthroughs of the feature set and explanation format before any switch-over.</p></div>
+<div class="c"><b>Independent bias audit</b><p>A release gate before GA and after every retrain.</p></div>
+</div>
+</div></div>
+
+<div class="band sec" id="t-deliv"><div class="wrap">
+<div><div class="lab">Delivery</div><h2>Rollout built for trust</h2></div>
+<div class="tl">
+<div><span class="when">Jul–Oct 2026</span><b>Incremental experiments</b>, all flat</div>
+<div class="key"><span class="when">Oct 2026</span><b>Bet doc</b>: rebuild end to end</div>
+<div><span class="when">Nov 2026</span><b>Requirements</b> and Legal review of explanations</div>
+<div><span class="when">Q1 2027</span><b>Build</b>, bias audit, customer sandbox comparisons</div>
+<div><span class="when">Per customer</span><b>Switch with rollback</b>; never two models in one view</div>
+</div>
+</div></div>
+
+<div class="band sec" id="t-gtm"><div class="wrap">
+<div><div class="lab">Go-to-market</div><h2>Explainability as a procurement asset</h2></div>
+<div><p>AI audit is now a gate in enterprise deals. A governance pack (model card, input and exclusion list, bias audit results, worked explanations, data flow) ships before any customer is switched on, so their legal teams can answer their own questions.</p>
+<ul><li>Each customer gets a sandbox window to compare old and new on its own roles.</li><li>Customers can opt out of shared training or stay on retrieval-only ranking.</li></ul></div>
+</div></div>
+
+<div class="band sec ev" id="t-data"><div class="wrap">
+<div class="lab">Evidence</div><h2>How I test matching changes: LLM judge plus blind humans</h2>
+<p class="soft">Before a roles taxonomy release reached matching, I compared shortlists on 30 vacancies with an LLM judge and a blind A/B test with 52 human raters (hiring managers and recruiters recruited online, plus colleagues).</p>
+<div class="evgrid">
+<div class="evc">
+<h3>When the order changed, people slightly preferred the old version</h3>
+<p class="soft small">422 answers on pairs where the two versions ranked candidates in opposite order.</p>
+<div class="split" role="img" aria-label="Old version 139, new version 105, equal 68, neither 110">
+<i style="width:32.9%;background:var(--soft)"></i><i style="width:24.9%;background:var(--g)"></i><i style="width:16.1%;background:color-mix(in srgb,var(--soft) 35%,var(--bg))"></i><i style="width:26.1%;background:var(--line)"></i>
+</div>
+<div class="legend"><span><i style="background:var(--soft)"></i>Old 139</span><span><i style="background:var(--g)"></i>New 105</span><span><i style="background:color-mix(in srgb,var(--soft) 35%,var(--bg))"></i>Equal 68</span><span><i style="background:var(--line)"></i>Neither 110</span></div>
+<div class="kp"><div><b>57 / 43</b><span>old vs new, decided answers (p = 0.03)</span></div><div><b>9.2 / 10</b><span>top-10 names unchanged on average</span></div><div><b>17%</b><span>new-version share when it lifted a newcomer</span></div></div>
+<p class="small">Outcome: the release notes stopped claiming "more accurate results", and Data Science got a specific failure mode to fix (adjacent-domain profiles scoring as role matches).</p>
+</div>
+<div class="evc">
+<h3>The LLM judge: right on direction, wrong per vacancy</h3>
+<p class="small">The judge called 16 of 30 vacancies "leaning worse", matching people's overall lean. But per vacancy, its grade didn't predict what people chose: rank correlation <b>ρ = −0.12</b>.</p>
+<ul class="small">
+<li>Control pairs caught careless raters: 85% passed; raters failing over 40% were dropped.</li>
+<li>Resampling by rater gave a 95% range of 36–51% for the new version.</li>
+<li>Where the judge named a concrete problem, people usually saw it too.</li>
+</ul>
+<div class="callout"><b>My rule since:</b> an LLM judge is an early warning, never a release gate on its own. Keep a small blind human check.</div>
+</div>
+<div class="evc">
+<h3>Reranker robustness checks</h3>
+<div class="scroll"><table>
+<thead><tr><th>Check (sourcing AUC)</th><th class="n">Result</th></tr></thead>
+<tbody>
+<tr><td>Production today</td><td class="n">0.69</td></tr>
+<tr><td>Minimal features, job ads and profiles only</td><td class="n">0.78</td></tr>
+<tr><td>+ CRM history</td><td class="n">0.83</td></tr>
+<tr><td>+ embeddings (full model)</td><td class="n">0.85</td></tr>
+<tr><td>With 10% of training data</td><td class="n">0.79</td></tr>
+<tr><td>Customer never seen in training</td><td class="n">0.80–0.84</td></tr>
+<tr><td>Positives with no recruiter action (position-bias check)</td><td class="n">0.85 vs 0.70</td></tr>
+</tbody></table></div>
+<p class="src">Source: learned reranker offline results, 8 pilot customers, Jan 2025 – May 2026 outcomes.</p>
+</div>
+<div class="evc">
+<h3>Gain held across time</h3>
+<p class="soft small">Sourcing AUC by time block. Grey = production, pink = new model.</p>
+<div class="vt" id="tb"></div>
+<p class="small" style="margin-top:10px">Trained only on earlier blocks and tested on later ones, so the model never saw the future.</p>
+</div>
+</div>
+</div></div>
+
+<div class="band sec ev" id="t-human"><div class="wrap">
+<div class="lab">Human evals</div><h2>Putting recruiters' judgement into the loop with Prolific</h2>
+<p class="soft">Offline metrics tell you a model ranks better; they don't tell you a hiring manager would agree. I set up two studies with screened hiring managers and recruiters on Prolific, alongside an LLM judge, to test both.</p>
+<div class="flow" style="margin-top:18px" aria-label="Evaluation stack">
+<div class="st"><b>1. Real outcomes</b><span>AUC on who recruiters actually advanced</span></div><div class="ar">→</div>
+<div class="st"><b>2. LLM judge</b><span>Blind duels between shortlists, at scale</span></div><div class="ar">→</div>
+<div class="st ok"><b>3. Humans on Prolific</b><span>Validate the judge and catch what it misses</span></div><div class="ar">→</div>
+<div class="st"><b>Release call</b><span>Ship, fix or reword the claim</span></div>
+</div>
+
+<div class="evgrid">
+<div class="evc">
+<h3>Study 1 (Aug 2026): can we trust an LLM judge?</h3>
+<p class="soft small">Golden dataset: 20,758 real applications to 540 vacancies, labelled by what recruiters actually did. Three scoring versions compared.</p>
+<div class="scroll"><table>
+<thead><tr><th>Agreement with the LLM judge</th><th class="n">Roles</th><th class="n">Skills</th></tr></thead>
+<tbody>
+<tr><td>Prolific raters</td><td class="n"><b>0.82</b></td><td class="n"><b>0.81</b></td></tr>
+<tr><td>Internal domain expert</td><td class="n">0.87</td><td class="n">0.81</td></tr>
+<tr><td>Me</td><td class="n">0.75</td><td class="n">0.52</td></tr>
+</tbody></table></div>
+<p class="small" style="margin-top:10px">Rank correlation. On blind pairs, experts agreed with the judge 77–86% of the time, about as often as the judge agreed with itself (88%). Where the old and new skill scorers disagreed, every human rater sided with the new one.</p>
+</div>
+<div class="evc">
+<h3>What Study 1 decided</h3>
+<div class="bars">
+<div class="bar"><span>v1 (production)</span><div class="tr"><div class="f mute" style="width:52%"></div></div><span class="num">0.68</span></div>
+<div class="bar"><span>v2 new skill scoring</span><div class="tr"><div class="f hi" style="width:73%"></div></div><span class="num">0.76</span></div>
+<div class="bar"><span>LLM reading same fields</span><div class="tr"><div class="f mute" style="width:75%"></div></div><span class="num">0.74</span></div>
+<div class="bar"><span>LLM + full JD and CV</span><div class="tr"><div class="f mute" style="width:80%"></div></div><span class="num">0.76</span></div>
+</div>
+<p class="small" style="margin-top:10px">Sourcing AUC, axis from 0.5. The new scoring won 72% of blind duels and 25 of 30 vacancies. But it was already level with an LLM reading the same fields: <b>the ceiling of today's inputs</b>. That finding is what justified the full rebuild instead of more tuning.</p>
+</div>
+</div>
+
+<div class="evc" style="margin-top:20px">
+<h3>Study 2 (Nov 2026): does the new roles taxonomy make matching better?</h3>
+<div class="callout" style="margin:10px 0 14px"><b>The business hypothesis:</b> a refreshed roles taxonomy would improve match quality. It was the year's foundational bet for Talent Match, planned since the start of the year, and the release notes were drafted to say it "makes Talent Match search results more accurate". Nobody had tested that claim. I ran this study in the days before release to find out.</div>
+<p class="soft small">30 vacancies, shortlists built twice (old taxonomy v2, new v3) on 1,000 synthetic contacts. 57 pairs where the versions disagreed, 23 control pairs to catch careless raters. Raters saw the job and two anonymous profiles and picked who they'd put forward.</p>
+<div class="kp">
+<div><b>52</b><span>raters kept: 31 hiring managers, 13 recruiters, 10 others, plus colleagues</span></div>
+<div><b>422</b><span>answers on disagreement pairs</span></div>
+<div><b>85%</b><span>control pairs passed; raters failing over 40% dropped</span></div>
+<div><b>22 s</b><span>median time per pair</span></div>
+</div>
+<div class="split" role="img" aria-label="Old taxonomy 139, new 105, equal 68, neither 110">
+<i style="width:32.9%;background:var(--soft)"></i><i style="width:24.9%;background:var(--g)"></i><i style="width:16.1%;background:color-mix(in srgb,var(--soft) 35%,var(--bg))"></i><i style="width:26.1%;background:var(--line)"></i>
+</div>
+<div class="legend"><span><i style="background:var(--soft)"></i>Picked old 139</span><span><i style="background:var(--g)"></i>Picked new 105</span><span><i style="background:color-mix(in srgb,var(--soft) 35%,var(--bg))"></i>Equal 68</span><span><i style="background:var(--line)"></i>Neither 110</span></div>
+<div class="scroll" style="margin-top:16px"><table>
+<thead><tr><th>What the new taxonomy did to the pair</th><th class="n">Old</th><th class="n">New</th><th class="n">New share</th></tr></thead>
+<tbody>
+<tr><td><b>Lifted someone the old version didn't rank</b></td><td class="n">20</td><td class="n">4</td><td class="n"><b>17%</b></td></tr>
+<tr><td>Swapped two people both versions ranked</td><td class="n">87</td><td class="n">67</td><td class="n">44%</td></tr>
+<tr><td>Dropped someone the old version ranked</td><td class="n">32</td><td class="n">34</td><td class="n">52%</td></tr>
+</tbody></table></div>
+<div class="cards" style="margin-top:14px">
+<div class="c"><b>QA Automation Engineer · 9 to 0</b><p>New taxonomy swapped software testing experience for manufacturing QA.</p></div>
+<div class="c"><b>Engineering Manager · 6 to 0</b><p>A construction project manager rose to the top.</p></div>
+<div class="c"><b>Cloud Engineer · 6 to 0</b><p>A public-works profile entered above a platform engineer.</p></div>
+</div>
+<p class="small" style="margin-top:14px"><b>Findings:</b> the change was small (9.2 of 10 top names kept; 15 of 30 identical top 10s) and slightly worse where it mattered: people preferred the old order 57/43 (p = 0.03). The damage came from adjacent-domain newcomers. The LLM judge got the overall direction right but its per-vacancy grades didn't predict people (ρ = −0.12).</p>
+<p class="small"><b>Outcome:</b> the evidence didn't support the hypothesis, so the release notes stopped claiming "more accurate results"; Data Science got a specific failure mode to fix; and the rule since is an LLM judge as early warning, never a release gate alone. Other teams then asked me to walk them through running Prolific studies.</p>
+</div>
+
+<div class="evc" style="margin-top:20px">
+<h3>Study 2 per vacancy: who did raters prefer?</h3>
+<p class="soft small">Grey = picked the old taxonomy's candidate, pink = the new one's. Sort to explore.</p>
+<div class="sortb" role="group" aria-label="Sort vacancies" id="pvs"><button type="button" data-s="old" aria-pressed="true">Old wins most</button><button type="button" data-s="new">New wins most</button><button type="button" data-s="raters">Most raters</button></div>
+<div class="vt" id="pv"></div>
+<p class="src">Vacancies with no raters left out. Per-vacancy counts are small; the overall result is the robust one.</p>
+</div>
+</div></div>
+
+<div class="band sec" id="t-eval"><div class="wrap">
+<div><div class="lab">Evaluation</div><h2>Offline is the leading indicator; production is the proof</h2></div>
+<div>
+<div class="scroll"><table>
+<thead><tr><th>Measure</th><th class="n">Today</th><th class="n">Target</th></tr></thead>
+<tbody>
+<tr><td>Jobs with a later-progressed person in the top 10</td><td class="n">2.4%</td><td class="n">≥ 10%</td></tr>
+<tr><td>Later-progressed people in the retrieved pool</td><td class="n">7.7%</td><td class="n">≥ 14%</td></tr>
+<tr><td>Ranking AUC, sourcing / applicant review</td><td class="n">0.68 / 0.57</td><td class="n">≥ 0.85 / ≥ 0.60</td></tr>
+<tr><td>Recruiters who prefer reasons to stars</td><td class="n">Not measured</td><td class="n">Majority</td></tr>
+</tbody></table></div>
+<p style="margin-top:14px">The gain held for customers the model never saw, and with a tenth of the training data. It only reorders lists, so it can't hide an applicant.</p>
+<div class="callout"><b>Honest status:</b> offline only. No recruiter has seen it yet, and fairness by group needs the online test.</div>
+</div></div></div>
+</section>
+
+<!-- ================= CASE 4 ================= -->
+<section class="case" id="c-unified-search" aria-label="Unified search">
+<div class="band hero"><div class="wrap">
+<div>
+<div class="kicker">Case study 4 · Beamery CRM · 2026</div>
+<h1>One search experience, rebuilt from Suggested Contacts, now powering the whole of Beamery</h1>
+<p class="lead">Beamery's vision is to replace the messy Boolean strings recruiters write by hand with an AI-created search that's ready for outreach: at least 6 in every 10 people in the results should be right to approach. Recruiters didn't trust AI matching because it couldn't enforce must-haves. I rebuilt Suggested Contacts as a hybrid of Elasticsearch hard filters and AI ranking, shipped it to every AI matching customer with the old view kept one click away, and it became the single search engine behind sourcing, prospecting, applicant review and our MCP.</p>
+<div class="facts">
+<div class="key"><b>+73%</b><span>vacancies with searches viewed, Aug to Sep</span></div>
+<div><b>33 / 82</b><span>accounts used it in week one</span></div>
+<div><b>−49%</b><span>classic page views, week on week</span></div>
+<div><b>1</b><span>opt-out at launch, against ~5 for a typical AI launch to our Fortune 500 base</span></div>
+</div>
+</div>
+<div class="panel">
+<h3>Vacancies where recruiters viewed Suggested Contacts searches</h3>
+<p class="soft small">Unique vacancies per month, all customers, after the new experience and the extra filters were live.</p>
+<div class="bars" style="margin-top:22px">
+<div class="bar"><span>August 2026</span><div class="tr"><div class="f mute" style="width:57.8%"></div></div><span class="num">812</span></div>
+<div class="bar"><span>September 2026</span><div class="tr"><div class="f hi" style="width:100%"></div></div><span class="num">1,405</span></div>
+</div>
+<p class="small" style="margin-top:14px">+73% in a month, from tracking we built ourselves rather than page views.</p>
+<div class="toc"><a href="#u-problem">Problem</a><a href="#u-cases">Use cases</a><a href="#u-assume">Assumptions</a><a href="#u-disc">Discovery</a><a href="#u-mit">Mitigations</a><a href="#u-test">Solution</a><a href="#u-use">Usability</a><a href="#u-switch">Switch-back</a><a href="#u-champ">Champions</a><a href="#u-deliv">Delivery</a><a href="#u-seq">Bulk actions</a><a href="#u-ar">Applicant review</a><a href="#u-gtm">GTM</a><a href="#u-data">Evidence</a><a href="#u-eval">Evaluation</a></div>
+</div>
+</div></div>
+
+<div class="band sec" id="u-problem"><div class="wrap">
+<div><div class="lab">Problem</div><h2>Our AI model alone wasn't able to find the best candidates</h2></div>
+<div>
+<p>Talent Match ranked people by how similar they were to a vacancy. Close-enough candidates always appeared, so recruiters said results "weren't relevant". Worse, filters ran <b>after</b> AI retrieval on a fixed pool, so adding a must-have often left almost nobody, even when the right people were in the CRM.</p>
+<p>Search was also fragmented: enhanced search, Boolean search, Suggested Contacts in vacancies, Suggested Contacts in pools, global search, each on different technology with a different feel. The best hybrid search we had was locked inside an agent only about 2 customers could use.</p>
+<div class="callout"><b>The vision:</b> no more hand-built Booleans. Recruiters get an AI-created search that's ready for outreach, judged against one bar: at least 6 of the top 10 are people they'd actually reach out to.<br><b>The bet:</b> make Suggested Contacts the one place AI search lives, get it right there, then scale that single experience everywhere recruiters search.</div>
+</div></div></div>
+
+<div class="band sec" id="u-cases"><div class="wrap">
+<div><div class="lab">Use cases</div><h2>Three sourcing jobs, sequenced by pain, not by size</h2>
+<p>Recruiters search for three different reasons. I took them in order of where the experience was failing them most, and left the one that already worked alone.</p></div>
+<div>
+<div class="flow" aria-label="Three use cases in sequence: reactive sourcing now, proactive sourcing next, nurturing later">
+<div class="st hot"><b>1 · Reactive sourcing</b><span><b>Now.</b> An open vacancy that needs people this week. The biggest pain: results recruiters didn't trust, filters that left nobody.</span></div><div class="ar">→</div>
+<div class="st ok"><b>2 · Proactive sourcing</b><span><b>Next.</b> Building a bench before the req opens, in the people grid where most traffic is. No vacancy to start from.</span></div><div class="ar">→</div>
+<div class="st"><b>3 · Nurturing</b><span><b>Later.</b> Keeping talent warm through pools and campaigns. Already strong adoption, so the least to gain.</span></div>
+</div>
+<div class="scroll" style="margin-top:18px"><table>
+<thead><tr><th>Use case</th><th>What shipped</th><th>Evidence for the order</th></tr></thead>
+<tbody>
+<tr><td><b>Reactive sourcing</b></td><td>New Suggested Contacts with hard filters and AI ranking (Jun 2026), then AI assisted filters (Oct)</td><td>"Results aren't relevant" was the top complaint; sourcers rebuilt Boolean strings across 30+ research sessions</td></tr>
+<tr><td><b>Proactive sourcing</b></td><td>Prospect Search: the same experience with no vacancy (Jan 2027), plus shortlists linked to searches</td><td>Most Beamery traffic is in the people grid; recruiters were borrowing vacancies as "shells" just to run a search</td></tr>
+<tr><td><b>Nurturing</b></td><td>Left as is; bulk add to pool and campaign brought into the new view so nurture flows still work</td><td>Pools already hold 62% of all bulk activity; bulk add to campaign ran 1,862 clicks from 47 accounts in 90 days</td></tr>
+</tbody></table></div>
+<div class="callout"><b>Why this order:</b> fixing reactive sourcing first proved the engine on the job with the most urgency. Proactive sourcing then reused it with no new tech, and nurturing didn't need saving.</div>
+</div></div></div>
+
+<div class="band sec" id="u-assume"><div class="wrap">
+<div><div class="lab">Assumptions</div><h2>What had to be true</h2></div>
+<div class="scroll"><table>
+<thead><tr><th>Assumption</th><th>Risk</th><th>How I tested it</th></tr></thead>
+<tbody>
+<tr><td>Filtering before ranking makes the top results more relevant</td><td><span class="tag x">High</span></td><td>Proven first in the agent's hybrid search; then actions in the top 10</td></tr>
+<tr><td>Recruiters will move from the classic view they know</td><td><span class="tag x">High</span></td><td>Default on with a toggle back; switch-back poll</td></tr>
+<tr><td>One layout can serve sourcing, prospecting and applicant review</td><td><span class="tag k">Medium</span></td><td>Discovery with six accounts on applicant review</td></tr>
+<tr><td>Elasticsearch filters stay fast across the full CRM</td><td><span class="tag k">Medium</span></td><td>Engineering spikes; fall back above 2,000 applicants</td></tr>
+</tbody></table></div>
+</div></div>
+
+<div class="band sec" id="u-disc"><div class="wrap">
+<div><div class="lab">Discovery</div><h2>Sourcers were looping through Boolean strings to compensate</h2></div>
+<div>
+<div class="cards">
+<div class="c"><b>30+ research sessions</b><p>Across six enterprise customers: sourcers rebuild Boolean strings again and again, ignoring talent already in their CRM.</p></div>
+<div class="c"><b>100+ feedback insights</b><p>Top asks: better filtering, saved searches, consistent search across the product.</p></div>
+<div class="c"><b>Reach gap</b><p>42 customers had signed the AI terms needed for hybrid search but couldn't reach it. Only about 2 could use the agent.</p></div>
+</div>
+<p style="margin-top:16px">I ran the scoping as a decision doc with 13 explicit calls (who to target, which use case first, what input, which entry points), each marked now, next or later. That kept the first release small: search from a vacancy, calibration as input, one precise strategy.</p>
+</div></div></div>
+
+<div class="band sec" id="u-mit"><div class="wrap">
+<div><div class="lab">Mitigations</div><h2>Nothing taken away</h2></div>
+<div class="cards">
+<div class="c"><b>Classic toggle</b><p>The old view stayed one click away until bulk actions and saved filters shipped.</p></div>
+<div class="c"><b>Default on, opt out</b><p>Every AI matching customer got it; one opted out.</p></div>
+<div class="c"><b>Tracking spec first</b><p>Opened, first filter, first contact actioned, switch-back, precision in the top 10.</p></div>
+<div class="c"><b>Filters in tranches</b><p>Six new filters followed a month later as a smaller release, so the launch stayed clean.</p></div>
+</div>
+</div></div>
+
+<div class="band sec" id="u-test"><div class="wrap">
+<div><div class="lab">Solution</div><h2>Hybrid search: hard filters first, AI ranks what qualifies</h2>
+<p>Elasticsearch applies the must-haves across the full CRM. Talent Match then ranks only the people who pass, by overall fit. Filters pre-fill from the vacancy, and from the job description where the parser is on.</p></div>
+<div>
+<div class="flow" aria-label="Hybrid search pipeline">
+<div class="st"><b>Vacancy or JD</b><span>Calibration pre-fills filters</span></div><div class="ar">→</div>
+<div class="st ok"><b>Elasticsearch</b><span>Hard filters across the full CRM</span></div><div class="ar">→</div>
+<div class="st ok"><b>Talent Match</b><span>AI ranks only who qualifies</span></div><div class="ar">→</div>
+<div class="st"><b>Cards and actions</b><span>Message, note, pool, shortlist</span></div>
+</div>
+<div class="sc" role="img" aria-label="Mock-up of the new Suggested Contacts: ranked candidate cards with a filter panel" style="margin-top:20px">
+<div>
+<div class="cd"><div><b>Candidate A</b><span class="soft">Senior field technician · 6 yrs</span></div><span class="tag k">Strong fit</span></div>
+<div class="cd"><div><b>Candidate B</b><span class="soft">Service technician lead · 4 yrs</span></div><span class="tag k">Strong fit</span></div>
+<div class="cd"><div><b>Candidate C</b><span class="soft">Automotive technician · 3 yrs</span></div><span class="tag">Good fit</span></div>
+</div>
+<div class="fp"><b>Job title · must have</b><span class="chip ai">Field technician</span><span class="chip ai">Service technician</span><b>Skills · must have</b><span class="chip ai">Diagnostics</span><span class="chip ai">Hydraulics</span><b>Location</b><span class="chip">Within 25 miles</span></div>
+</div>
+<p class="note">Illustrative mock-up with sample values.</p>
+</div></div></div>
+
+<div class="band sec" id="u-use"><div class="wrap">
+<div><div class="lab">Usability</div><h2>What made people switch back, and what we changed</h2></div>
+<div>
+<div class="scroll"><table>
+<thead><tr><th>Signal</th><th>Evidence</th><th>Response</th></tr></thead>
+<tbody>
+<tr><td>Layout preference was the top switch-back reason</td><td class="n">5 of 15 poll answers</td><td>Follow-up calls with switchers</td></tr>
+<tr><td>Results capped at 100; classic returned 402</td><td class="n">volume-hiring customer</td><td>Raise the cap and exclude people already moved</td></tr>
+<tr><td>Saved exclusion filters silently didn't carry over</td><td class="n">3 accounts built their own</td><td>Warn on switch; saved filters on the roadmap</td></tr>
+<tr><td>Bulk add-to-pool was the dominant behaviour</td><td class="n">731 clicks</td><td>Bulk actions shipped next</td></tr>
+<tr><td>Location labelled miles, filtering by km</td><td class="n">switch-back feedback</td><td>Bug fixed in both views</td></tr>
+<tr><td>Power users rely on Boolean search</td><td class="n">enterprise account</td><td>Boolean alongside the new filters, Q1 2027</td></tr>
+</tbody></table></div>
+<p class="quote">"Our metrics probably look really good, but actually you're then deleting them at the next step."<br><span class="soft small">Me, live on a customer call, on why add-to-pool isn't a shortlist signal for volume users</span></p>
+</div></div></div>
+
+<div class="band sec" id="u-switch"><div class="wrap">
+<div><div class="lab">Usability: switch-back</div><h2>The switch-back rate told me what to build next</h2>
+<p>I kept the classic view one click away and instrumented the switch as an explicit escape signal, with a one-question poll on why. It became the backlog's sorting hat.</p></div>
+<div>
+<h3 style="margin-bottom:10px">Why people switched back (in-app poll, first 3 weeks, 15 answers)</h3>
+<div class="bars">
+<div class="bar"><span>Other / no comment</span><div class="tr"><div class="f mute" style="width:100%"></div></div><span class="num">7</span></div>
+<div class="bar"><span>Layout / UX preference</span><div class="tr"><div class="f or" style="width:71%"></div></div><span class="num">5</span></div>
+<div class="bar"><span>Missing filters</span><div class="tr"><div class="f mute" style="width:14%"></div></div><span class="num">1</span></div>
+<div class="bar"><span>Missing functionality</span><div class="tr"><div class="f mute" style="width:14%"></div></div><span class="num">1</span></div>
+<div class="bar"><span>Results not relevant</span><div class="tr"><div class="f mute" style="width:14%"></div></div><span class="num">1</span></div>
+</div>
+<p style="margin-top:14px">Follow-up calls turned "layout" into specifics: no bulk add-to-pool, saved exclusion filters not carried over, a 100-result cap for volume hiring, and Boolean search that power users rely on. Each became a ticket, in that order.</p>
+<div class="callout"><b>Where it stands:</b> switch-back is now concentrated in a few heavy accounts with classic-only workflows such as Boolean strings and saved exclusion sets. Only 1 in 15 poll answers said results weren't relevant. The rest is workflow parity, which is a sequencing problem, not a product-market-fit problem.</div>
+</div></div></div>
+
+<div class="band sec" id="u-champ"><div class="wrap">
+<div><div class="lab">Delivery with champions</div><h2>CSMs armed with the why, not just the what</h2></div>
+<div class="cards">
+<div class="c"><b>CSM enablement brief</b><p>The root cause in plain words, plus an objection-handling table for "results aren't relevant" and "filters left nobody".</p></div>
+<div class="c"><b>Ready-to-send email</b><p>For each CSM's point of contact, with a demo video.</p></div>
+<div class="c"><b>Account trainers</b><p>Worked directly with the customers' own Beamery trainers, who teach their sourcers.</p></div>
+<div class="c"><b>Roadmap promises logged</b><p>Every commitment made on a call written down so we could be held to it.</p></div>
+</div>
+</div></div>
+
+<div class="band sec" id="u-deliv"><div class="wrap">
+<div><div class="lab">Delivery</div><h2>From one feature to the platform</h2></div>
+<div class="tl">
+<div><span class="when">Jan 2026</span><b>Decision doc</b>: bring hybrid search out of the agent</div>
+<div class="key"><span class="when">24 Jun 2026</span><b>New Suggested Contacts live</b> for all AI matching customers</div>
+<div><span class="when">22 Jul 2026</span><b>Six more hard filters</b>: contact type, degree, language, certification, last activity, years of experience</div>
+<div><span class="when">Aug–Sep 2026</span><b>Bulk actions</b> and applicant review on the same layout</div>
+<div class="key"><span class="when">Oct 2026</span><b>AI assisted filters</b> pre-fill searches (case study 1)</div>
+<div class="key"><span class="when">Jan 2027</span><b>Prospect Search</b>: the same experience without a vacancy, where most traffic is</div>
+<div><span class="when">Q1 2027</span><b>Shortlisting replaces pools UI</b>; Talent Match 2.0 ranks it all (case study 3)</div>
+</div>
+</div></div>
+
+<div class="band sec" id="u-seq"><div class="wrap">
+<div><div class="lab">Sequencing</div><h2>Bulk actions: ship the two that unblock the job, defer the rest</h2>
+<p>Bulk actions were parity work, not new capability, so the question was order. I sized it from 72,000 bulk clicks across the product and set a hard minimum for the September release.</p></div>
+<div>
+<h3 style="margin-bottom:10px">Where bulk clicks happened (June sample, ~72,000)</h3>
+<div class="bars">
+<div class="bar"><span>Pools</span><div class="tr"><div class="f mute" style="width:100%"></div></div><span class="num">62%</span></div>
+<div class="bar"><span>People grid</span><div class="tr"><div class="f mute" style="width:35%"></div></div><span class="num">22%</span></div>
+<div class="bar"><span>Vacancy</span><div class="tr"><div class="f mute" style="width:23%"></div></div><span class="num">14%</span></div>
+<div class="bar"><span>Suggested Contacts</span><div class="tr"><div class="f or" style="width:3%"></div></div><span class="num">2%</span></div>
+</div>
+<p class="small" style="margin-top:10px">The 2% reflected what we'd shipped, not what users wanted: they were leaving to do bulk work elsewhere, which also understated precision on the new view.</p>
+<div class="scroll" style="margin-top:14px"><table>
+<thead><tr><th>Action</th><th>September position</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td>Add to pool</td><td><span class="tag k">Minimum</span></td><td>731 clicks, 3.5x Add to vacancy; the pool-harvesting job</td></tr>
+<tr><td>Send message + invite to apply</td><td><span class="tag k">Minimum</span></td><td>781 apply-link clicks in 90 days; the applicant review use case</td></tr>
+<tr><td>Add to campaign</td><td>Nice to have</td><td>1,862 clicks from People, but pools cover the job</td></tr>
+<tr><td>Add to vacancy</td><td>Nice to have</td><td>200 clicks; most design and permission questions</td></tr>
+</tbody></table></div>
+<p class="small" style="margin-top:10px">Outcome: the team built all three of pool, message and campaign, plus export, shift-click range select and keyboard shortcuts, for a September release. The remaining ten actions were queued in priority order, with no dates promised to customers.</p>
+</div></div></div>
+
+<div class="band sec" id="u-ar"><div class="wrap">
+<div><div class="lab">Scaling it: applicant review</div><h2>Applicant review joined the same experience instead of getting its own</h2>
+<p>Recruiters were drowning in applicants inside the ATS. Rather than build a second tool, I folded applicant review into the new Suggested Contacts: same filters, same ranking, same cards, anchored to the vacancy and stage.</p></div>
+<div>
+<div class="kp"><div><b>264k</b><span>profile opens inside vacancies in 90 days: review already happened here</span></div><div><b>4,995</b><span>filter panel opens across 72 accounts</span></div><div><b>99.89%</b><span>of 3.34M vacancies under 2,000 applicants</span></div></div>
+<div class="cards">
+<div class="c"><b>Legal guardrails as design</b><p>Every applicant shown, none hidden by score; unrankable people sit at the bottom, labelled. No auto-reject. Filters never pre-applied. Every filter auditable.</p></div>
+<div class="c"><b>The 0.11% edge case</b><p>Vacancies over 2,000 applicants are rare but hold 11.2% of applications and our biggest customers. They fall back to date order with paging rather than blocking the release.</p></div>
+<div class="c"><b>Split appetite, found early</b><p>Six discovery accounts: two keen to review in Beamery, two firmly not, one in between. The universal need was resurfacing silver medallists, which shaped what came next.</p></div>
+<div class="c"><b>Retention driver</b><p>A high-volume customer deciding on renewal was the first sandbox user, without making the roadmap a one-off.</p></div>
+</div>
+</div></div></div>
+
+<div class="band sec" id="u-gtm"><div class="wrap">
+<div><div class="lab">Go-to-market</div><h2>One engine, many doors</h2>
+<p>Every new experience reused the same filters, ranking and card layout, so each launch got cheaper and recruiters learned one thing once.</p></div>
+<div class="hub" aria-label="One search engine behind five experiences">
+<div class="side"><div class="ok"><b>Vacancy sourcing</b>Suggested Contacts</div><div class="ok"><b>Prospect Search</b>People grid, no vacancy</div></div>
+<div class="core"><b>One search experience</b><div>Elasticsearch hard filters</div><div>AI assisted filters</div><div>Talent Match ranking and reasons</div><div>Cards, bulk actions, pools</div></div>
+<div class="side"><div class="ok"><b>Applicant review</b>Same layout, ranked applicants</div><div class="ok"><b>Shortlists and pools</b>Linked to searches</div><div class="ok"><b>MCP</b>Claude, Copilot, Gemini</div></div>
+</div>
+</div></div>
+
+<div class="band sec ev" id="u-data"><div class="wrap">
+<div class="lab">Evidence</div><h2>Launch signals I'd stand behind</h2>
+<p class="soft">Only measures with a clear definition and source.</p>
+<div class="evgrid">
+<div class="evc">
+<h3>Adoption</h3>
+<div class="kp"><div><b>33 / 82</b><span>accounts used the new view in its first 7 days</span></div><div><b>−49%</b><span>classic page views, week on week</span></div><div><b>1</b><span>customer opted out; our AI launches usually manage about 5</span></div></div>
+<p class="small">Default on with a toggle back meant adoption was earned, not forced: people could leave and mostly didn't.</p>
+</div>
+<div class="evc">
+<h3>Usage depth</h3>
+<div class="kp"><div><b>812 → 1,405</b><span>unique vacancies with searches viewed, Aug to Sep</span></div><div><b>+73%</b><span>month on month</span></div></div>
+<p class="small"><b>What I'd do differently:</b> get feature-level tracking live before launch. For the first month we only had page views, which measure attention, not outcomes.</p>
+</div>
+</div>
+</div></div>
+
+<div class="band sec" id="u-eval"><div class="wrap">
+<div><div class="lab">Evaluation</div><h2>Adoption first, then quality in the top 10</h2></div>
+<div>
+<div class="scroll"><table>
+<thead><tr><th>Measure</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td>Share of contacts actioned in the top 10</td><td>The primary signal that relevance improved. Bar: at least 6 of 10 right to reach out to</td></tr>
+<tr><td>Filter adoption per session</td><td>Whether hard filters are found and useful</td></tr>
+<tr><td>Time to first shortlist action</td><td>Whether people reach good candidates faster</td></tr>
+<tr><td>Boolean fallback rate</td><td>Whether sourcers stop rebuilding strings elsewhere</td></tr>
+<tr><td>Customers reaching hybrid search</td><td>From about 2 to every AI matching customer</td></tr>
+</tbody></table></div>
+<div class="callout"><b>Why it's a platform story:</b> each later bet (AI filters, Prospect Search, applicant review, MCP, Talent Match 2.0) shipped faster because the search experience was already one thing.</div>
+</div></div></div>
+</section>
+<section class="case" id="c-mcp-pilot" aria-label="MCP discovery and pilot">
+<div class="band hero"><div class="wrap">
+<div>
+<div class="kicker">Case study 5 · Beamery MCP · 2026</div>
+<h1>Putting Beamery’s AI inside the assistant recruiters already use</h1>
+<p class="lead">After the agent pilot, customers wanted Beamery inside their own approved AI: Claude, ChatGPT, Copilot, Gemini or Slack. I ran discovery across eight customer conversations, kept a decision log across five teams, built a reference skill pack to prove the experience, and planned a pilot backwards from each customer’s security approval.</p>
+<div class="facts">
+<div><b>8</b><span>customer conversations, 4 structured and 2 light-touch signals kept separate</span></div>
+<div class="key"><b>6</b><span>different AI front doors named by customers</span></div>
+<div><b>2</b><span>pilot customers chosen on readiness, not enthusiasm</span></div>
+<div><b>27</b><span>decisions logged with owner, status and source</span></div>
+</div>
+</div>
+<div class="panel">
+<h3>Every customer named a different front door</h3>
+<p class="soft small">Where each customer wants to reach Beamery. Customers described by sector.</p>
+<div class="fd">
+<div><b>Global mobility platform</b><span>ChatGPT for Work</span></div>
+<div><b>Media company</b><span>Claude</span></div>
+<div><b>Gaming group</b><span>Slack via Workato</span></div>
+<div><b>European bank</b><span>Gemini and ChatGPT</span></div>
+<div><b>Insurer</b><span>Copilot</span></div>
+<div><b>Telco · sports betting</b><span>Gemini · Claude</span></div>
+</div>
+<div class="toc"><a href="#m-problem">Problem</a><a href="#m-assume">Assumptions</a><a href="#m-disc">Discovery</a><a href="#m-learn">Findings</a><a href="#m-cases">Use cases</a><a href="#m-plat">Platforms</a><a href="#m-dec">Decisions</a><a href="#m-build">Building</a><a href="#m-skill">Skill pack</a><a href="#m-pilot">Pilot selection</a><a href="#m-plan">Plan</a><a href="#m-eval">Status and evaluation</a><a href="#m-lessons">Lessons</a></div>
+</div>
+</div></div>
+
+<div class="band sec" id="m-problem"><div class="wrap">
+<div><div class="lab">Problem</div><h2>Recruiters spend their day in an AI assistant. Beamery was another tab.</h2></div>
+<div>
+<p>A media company’s sourcing lead put it simply: a segmented tech stack is the problem, and recruiters don’t want to navigate ten tools. Their first question on any new req, “do I already have this talent?”, meant rebuilding searches by hand in Beamery.</p>
+<p>The agent pilot (case 1) had already shown customers wouldn’t adopt a Beamery-built agent outside their own AI governance. The MCP flips that: Beamery becomes a source inside the assistant the customer already approved.</p>
+<div class="callout"><b>The bet:</b> expose Beamery’s intelligence (Talent Match ranking, vacancy calibration and the skills taxonomy) to any assistant through one MCP server, signed in as the user. Ranked people with reasons, not a record lookup.</div>
+</div></div></div>
+
+<div class="band sec" id="m-assume"><div class="wrap">
+<div><div class="lab">Assumptions</div><h2>Four bets, each with a way to be wrong</h2></div>
+<div class="scroll"><table>
+<thead><tr><th>Assumption</th><th>Risk</th><th>How I tested it</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>One client is enough to start (Claude first)</td><td><span class="tag x">High</span></td><td>Asked every customer which assistant is their front door</td><td>Broken: six front doors</td></tr>
+<tr><td>A skills pack makes the tools usable for recruiters</td><td><span class="tag k">Medium</span></td><td>Built one against staging; demoed it live in calls</td><td>Held, in Claude only</td></tr>
+<tr><td>Fit explanations beat scores for trust and legal</td><td><span class="tag k">Medium</span></td><td>Showed ranked results with “why” and “check” lines</td><td>Held</td></tr>
+<tr><td>Security approval is the main risk, not appetite</td><td><span class="tag x">High</span></td><td>Tracked each account’s approval path and blockers</td><td>Held: the gating path</td></tr>
+</tbody></table>
+<p class="small" style="margin-top:10px">Written into the discovery tracker’s assumptions tab before the first call, so every conversation had something to confirm or break.</p></div>
+</div></div>
+
+<div class="band sec" id="m-disc"><div class="wrap">
+<div><div class="lab">Discovery</div><h2>Eight conversations, read against the PRD</h2></div>
+<div>
+<div class="cards">
+<div class="c"><b>6 structured calls</b><p>Four customers: scoping calls and a use case interview, with live demos of the skill pack.</p></div>
+<div class="c"><b>2 light-touch signals</b><p>Raised at a QBR and an attribution review. Kept separate so they didn’t inflate the themes.</p></div>
+<div class="c"><b>One running summary</b><p>A scoping-calls page updated after every call, newest first, with the themes refreshed each time.</p></div>
+</div>
+<div class="callout"><b>What changed:</b> no two customers named the same front door, so being client-agnostic mattered more than any single integration. The pilot moved from “Claude first” to “Claude plus one other”.</div>
+</div></div></div>
+
+<div class="band sec" id="m-learn"><div class="wrap">
+<div><div class="lab">Findings</div><h2>Appetite was never the blocker. Approvals and auth were.</h2><p>Small sample, so labelled directional, not validated.</p></div>
+<div class="cards">
+<div class="c"><b>Meet them in their front door</b><p>Client-agnostic beats any single integration.</p></div>
+<div class="c"><b>“Do I already have this talent?”</b><p>Req briefing and search ranked first, ahead of agentic automation.</p></div>
+<div class="c"><b>One step in a multi-MCP flow</b><p>Internal intelligence, then Beamery, then an external sourcing MCP. Our skills are a base the customer extends.</p></div>
+<div class="c"><b>“A compass, not a map”</b><p>Explain fit and gaps. “These are the only five candidates” was a legal red flag.</p></div>
+<div class="c"><b>The value needs writes</b><p>Add to pool and create contacts sat outside read-only v1 for every pilot customer.</p></div>
+<div class="c"><b>AI exposes data gaps</b><p>Notes unsearchable; one customer had a location on only 24% of profiles.</p></div>
+</div>
+</div></div>
+
+<div class="band sec" id="m-cases"><div class="wrap">
+<div><div class="lab">Use cases</div><h2>The top two held. Outreach came with a twist.</h2></div>
+<div>
+<div class="scroll"><table>
+<thead><tr><th>PRD use case</th><th>Customers</th><th>Read</th><th>What changed</th></tr></thead>
+<tbody>
+<tr><td><b>Req briefing</b></td><td>3 of 4</td><td><span class="tag k">Strong</span></td><td>Must accept the customer’s ATS req IDs</td></tr>
+<tr><td><b>Search from where I am</b></td><td>3 of 4</td><td><span class="tag k">Strong</span></td><td>Beamery as the first stop, before external tools</td></tr>
+<tr><td><b>Compare and explain fit</b></td><td>2 of 4</td><td><span class="tag k">Strong</span></td><td>Reasons and gaps, no autonomous scoring</td></tr>
+<tr><td><b>Hiring manager briefing</b></td><td>3 of 4</td><td>Medium</td><td>Proactive versions need scheduled triggers</td></tr>
+<tr><td><b>Draft outreach</b></td><td>3 of 4</td><td><span class="tag x">Medium</span></td><td>They send from their own email, so tracking and consent move</td></tr>
+</tbody></table></div>
+<div class="callout"><b>Not in the PRD but raised:</b> notes search, bulk pool moves, contacts from external sourcing tools, duplicate checks, new-req triggered searches.</div>
+</div></div></div>
+
+<div class="band sec" id="m-plat"><div class="wrap">
+<div><div class="lab">Platforms</div><h2>Only one assistant let us ship a near-complete experience</h2></div>
+<div>
+<div class="scroll"><table>
+<thead><tr><th>Assistant</th><th>What we learned</th></tr></thead>
+<tbody>
+<tr><td><b>Claude</b></td><td>MCP, skills and plugin, provisioned by the admin: a near-complete experience</td></tr>
+<tr><td><b>ChatGPT</b></td><td>Reportedly needed a client registration method we’d ruled out; tool definitions freeze at admin approval</td></tr>
+<tr><td><b>Copilot</b></td><td>Most packaging options, most admin steps; downstream actions configured by the customer</td></tr>
+<tr><td><b>Gemini</b></td><td>Desktop blocked custom MCP servers outside the US; web worked</td></tr>
+<tr><td><b>Slack</b></td><td>Through an orchestrator that needs user-scoped tokens</td></tr>
+</tbody></table></div>
+<div class="callout"><b>So we split the product:</b> the MCP everywhere, a reference skill pack in Claude, and guidance in tool descriptions for every other assistant, because there it’s the only guidance that reaches the model.</div>
+</div></div></div>
+
+<div class="band sec" id="m-dec"><div class="wrap">
+<div><div class="lab">Decisions</div><h2>A decision log made a cross-team build move fast</h2><p>27 decisions across integrations, tenant management, security and legal, each with status, owner and where it was made. Eleven gated the pilot, each with a date.</p></div>
+<div>
+<div class="flow">
+<div class="st ok"><b>One server, user-led auth</b><span>One MCP across CRM and Work Architecture. Each user signs in with SSO and keeps their own permissions. No agent-to-agent yet.</span></div>
+<div class="st ok"><b>Use case first, minimal tools</b><span>A curated search-journey set, namespaced names, every tool tested. Fewer than four customers in the first release.</span></div>
+<div class="st hot"><b>Read-only, with gated writes</b><span>Create contact and add to pool behind a write scope, a per-tenant flag, user confirmation and duplicate checks.</span></div>
+</div>
+<div class="callout"><b>The interesting call:</b> keep the read-only principle, but define the smallest write that unlocked both pilot customers, with consent and privacy notices still firing on created contacts.</div>
+</div></div></div>
+
+<div class="band sec" id="m-build"><div class="wrap">
+<div><div class="lab">Building and testing</div><h2>Dogfooding showed the defaults, not the model, hurt quality</h2></div>
+<div>
+<div class="scroll"><table>
+<thead><tr><th>What we found against staging</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td>Recommendations returned nothing for senior roles at the default score threshold</td><td>Lower the default in the tool</td></tr>
+<tr><td>The tool description listed 16 of 36 filter fields</td><td>Full filter grammar in the description</td></tr>
+<tr><td>API errors became a generic “invalid argument”</td><td>Pass errors through so the model can self-correct</td></tr>
+<tr><td>Role matching scored “Accounting Manager” as “Account Manager”</td><td>Logged for the taxonomy team</td></tr>
+<tr><td>No path for files over MCP, so CVs couldn’t travel</td><td>Two-step upload URL and the internal parser</td></tr>
+</tbody></table></div>
+<p style="margin-top:12px">Each gap went on a “missing tools” page and into tickets, so fixes reached every assistant, not only Claude.</p>
+</div></div></div>
+
+<div class="band sec" id="m-skill"><div class="wrap">
+<div><div class="lab">The reference experience</div><h2>Quick Source: from a req to outreach drafts in five steps</h2><p>Built as a Claude plugin to prove the skills assumption, then demoed live to a bank, an insurer and a mobility platform. Customers stopped asking “what is an MCP?” and started asking “can it add these to a pool?”.</p></div>
+<div>
+<div class="flow" aria-label="Five steps: need, plan, search, review, outreach">
+<div class="st"><b>1 · Need</b><span>A req, an ATS ID or plain words</span></div><div class="ar">→</div>
+<div class="st"><b>2 · Plan</b><span>Reads calibration; maps titles and skills to the taxonomy</span></div><div class="ar">→</div>
+<div class="st ok"><b>3 · Search</b><span>Up to 10 Talent Match searches at once</span></div><div class="ar">→</div>
+<div class="st ok"><b>4 · Review</b><span>Top 10 with why and what to check</span></div><div class="ar">→</div>
+<div class="st"><b>5 · Outreach</b><span>Drafts for the shortlist; nothing sent</span></div>
+</div>
+<div class="shots">
+<figure><img src="img/search-trail.jpg" alt="Illustrative search trail for a Financial Analyst role in London: 10 searches run, 3 worked, 7 crossed off, and the chosen search highlighted." loading="lazy"><figcaption>Search trail: every search shown, and why one was chosen.</figcaption></figure>
+<figure><img src="img/review-board.jpg" alt="Illustrative review board: the top candidate with a 4.5 match, why they are on the list, what to check, and Shortlist and Dismiss buttons." loading="lazy"><figcaption>Review board: the recruiter decides who goes forward.</figcaption></figure>
+<figure><img src="img/outreach-draft.jpg" alt="Illustrative outreach draft for a shortlisted Financial Analyst, marked draft, not sent, with a note on what to confirm." loading="lazy"><figcaption>Outreach draft: specific to the person, asks about the gap, never sent.</figcaption></figure>
+</div>
+<p class="small" style="margin-top:8px">Illustrative, with sample people and companies.</p>
+<div class="callout"><b>Guardrails as design:</b> it never changes Beamery, contacts a candidate, or makes up a score, company or email. A skill pack is instructions, not access: every call runs as the signed-in user.</div>
+</div></div></div>
+
+<div class="band sec" id="m-pilot"><div class="wrap">
+<div><div class="lab">Pilot selection</div><h2>Scored on readiness, not enthusiasm</h2><p>Only two customers combined a named use case, a willing owner and a client we could support.</p></div>
+<div>
+<div class="scroll"><table>
+<thead><tr><th>Customer</th><th>Confidence</th><th>Blocker</th><th>Call</th></tr></thead>
+<tbody>
+<tr><td><b>Global mobility platform</b></td><td><span class="tag k">Medium / high</span></td><td>Own approvals, 1–2 months; ChatGPT connection</td><td>Pilot, with a Claude fallback</td></tr>
+<tr><td><b>Media company</b></td><td><span class="tag k">Medium</span></td><td>Create contact needed an exception to read-only</td><td>Pilot</td></tr>
+<tr><td><b>Gaming group</b></td><td>Medium</td><td>Orchestrator tokens; a clean test tenant</td><td>Connection test only</td></tr>
+<tr><td><b>Insurer, telco, sports betting</b></td><td>Low to medium</td><td>AI governance and DPA reviews</td><td>Security pack; next wave</td></tr>
+<tr><td><b>European bank</b></td><td><span class="tag x">Very low</span></td><td>Identity propagation; engineering budget</td><td>Documentation only</td></tr>
+</tbody></table></div>
+<div class="callout"><b>The gating path:</b> the security FAQ, with at least five accounts waiting on it. Saying no to a pilot slot, and yes to a security pack and a deck, kept scope to fewer than four customers.</div>
+</div></div></div>
+
+<div class="band sec" id="m-plan"><div class="wrap">
+<div><div class="lab">Plan to live</div><h2>Seven weeks, planned backwards from the customer’s approval</h2><p>The longest path wasn’t our build. It was the customer’s approval queue, so the security pack had to leave the building by week two.</p></div>
+<div>
+<div class="scroll"><table>
+<thead><tr><th>Week</th><th>Must happen</th></tr></thead>
+<tbody>
+<tr><td><b>1</b></td><td>Tools audit. Decide customers, clients and writes. Security FAQ reviews.</td></tr>
+<tr><td><b>2</b></td><td>FAQ through Legal and out to customers. ChatGPT registration answer. Start the two write tools.</td></tr>
+<tr><td><b>3</b></td><td>Search fixes, feature flag and tool allow-list, field deny-list signed off.</td></tr>
+<tr><td><b>4</b></td><td>Production sign-in, pilot orgs per customer, test tenants with fictitious data.</td></tr>
+<tr><td><b>5–6</b></td><td>End-to-end runs on Claude and ChatGPT, smoke tests, alerts, setup guide. First testers connected.</td></tr>
+</tbody></table></div>
+<div class="callout"><b>Risks named up front:</b> production auth had no ticket owner, one customer’s approval could slip into January, and write tools added a security review the plan didn’t yet have.</div>
+</div></div></div>
+
+<div class="band sec" id="m-eval"><div class="wrap">
+<div><div class="lab">Status and evaluation</div><h2>Pre-launch: the evidence is demand and readiness, not usage yet</h2></div>
+<div>
+<div class="cards">
+<div class="c"><b>7 accounts in the pilot pipeline</b><p>From eight conversations, plus a first insurer tester lined up once compliance clears.</p></div>
+<div class="c"><b>2 sign-in tickets left</b><p>Before demo environments, as of 1 December 2026.</p></div>
+<div class="c"><b>Sales and marketing pull</b><p>The Claude journey was shown in a pitch where Beamery was down to the last two vendors, and used in an RFI response.</p></div>
+<div class="c"><b>On the 2027 roadmap</b><p>Limited availability planned for Q1–Q2, with writes, admin controls and more assistants.</p></div>
+</div>
+<div class="scroll" style="margin-top:14px"><table>
+<thead><tr><th>What I’ll measure first</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td>Weekly active users per tenant</td><td>Whether recruiters come back once it’s connected</td></tr>
+<tr><td>Searches per req</td><td>Whether Beamery becomes the first stop for a new req</td></tr>
+<tr><td>Shortlists that lead to a pool add</td><td>Whether AI results turn into real pipeline</td></tr>
+<tr><td>Tool errors and retries per call</td><td>Whether descriptions and defaults guide the model well</td></tr>
+</tbody></table></div>
+</div></div></div>
+
+<div class="band sec" id="m-lessons"><div class="wrap">
+<div><div class="lab">Lessons</div><h2>Shipping into someone else’s AI</h2></div>
+<div>
+<div class="cards">
+<div class="c"><b>Start the security pack on day one</b><p>Every account hit the same questions. I’d write the FAQ before the first scoping call, not after the fourth.</p></div>
+<div class="c"><b>Test in a clean tenant early</b><p>Poor staging data hid real search quality for weeks.</p></div>
+<div class="c"><b>Put guidance where every client sees it</b><p>Tool descriptions and defaults, not only skills.</p></div>
+<div class="c"><b>Plan writes with the principle</b><p>Read-only built trust; the smallest gated write unlocked the value.</p></div>
+</div>
+<div class="callout"><b>The link to case 1:</b> switching off our own agent wasn’t a retreat from AI. It moved the agent to where customers had already approved AI, and kept our intelligence as the thing only Beamery could provide.</div>
+</div></div></div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap"><span>Steve Wikeley · Product, AI search and matching</span><span>Customer names withheld. Figures from internal evaluations, 2025–2026.</span></div></footer>
+
+<script>
+{
+const ids=['agent-to-filters','jd-parser','talent-match','unified-search','mcp-pilot'];
+const map={r:'agent-to-filters',j:'jd-parser',t:'talent-match',u:'unified-search',m:'mcp-pilot'};
+function show(){
+  let h=location.hash.slice(1);
+  let c=ids.includes(h)?h:(map[h.charAt(0)]&&h.charAt(1)==='-'?map[h.charAt(0)]:null);
+  if(!c)c=ids[0];
+  for(const id of ids){document.getElementById('c-'+id).classList.toggle('on',id===c)}
+  for(const a of document.querySelectorAll('.tabs a')){if(a.dataset.t===c)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+  if(ids.includes(h))window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',show);show();
+const V=[["Senior Software Engineer",100,57,1,16],["Software Engineer",100,58,9,11],["Data Analyst",80,50,4,3],["Senior Business Analyst",100,79,6,11],["General Manager",93,76,14,13],["Claims Adjuster",91,75,10,6],["Financial Analyst",87,71,10,15],["Business Analyst",82,67,9,8],["Customer Service Representative",100,86,18,6],["DevOps Engineer",86,73,8,30],["Account Manager",88,78,14,49],["Senior Financial Analyst",100,92,4,4],["Registered Nurse",100,92,4,12],["Sales Representative",93,88,14,18],["Operation Manager",100,96,6,10],["Teller",67,63,4,5],["Recruiter",70,67,7,15],["Senior Accountant",83,83,8,22],["Warehouse Associate",100,100,1,5],["Product Manager",85,90,17,24],["Senior Project Manager",44,52,8,18],["Project Manager",52,60,44,20],["Senior Data Analyst",40,49,1,18],["Sales Manager",83,92,24,24],["Executive Assistant",89,100,15,14],["Data Scientist",64,78,6,14]];
+const gr='var(--g)',gy='var(--soft)';
+const dumb=(a,b,lo,hi)=>{const p=v=>((v-lo)/(hi-lo)*100).toFixed(1);const l=Math.min(p(a),p(b)),w=Math.abs(p(b)-p(a));return `<div class="t"><div class="s" style="left:${l}%;width:${w}%;background:${b>=a?gr:'var(--o)'}"></div><div class="d" style="left:${p(a)}%;background:${gy}"></div><div class="d" style="left:${p(b)}%;background:${gr}"></div></div>`};
+const vt=document.getElementById('vt');
+const sorts={gap:(x,y)=>(y[1]-y[2])-(x[1]-x[2]),new:(x,y)=>y[2]-x[2],vol:(x,y)=>(y[4]-y[3])-(x[4]-x[3])};
+const render=k=>{vt.innerHTML=[...V].sort(sorts[k]).map(r=>`<div class="r"><span>${r[0]}</span>${dumb(r[1],r[2],30,100)}<span class="num2">${k==='vol'?`${r[3]} → ${r[4]} roles`:`${r[1]}% → ${r[2]}%`}</span></div>`).join('')};
+render('gap');
+for(const b of document.querySelectorAll('#vts button')){b.addEventListener('click',()=>{for(const o of document.querySelectorAll('#vts button'))o.setAttribute('aria-pressed',String(o===b));render(b.dataset.s)})}
+const T=[["Aug 2025, 44 jobs",0.706,0.822],["Oct 2025, 33 jobs",0.659,0.874],["Feb 2026, 25 jobs",0.664,0.871],["Mar 2026, 25 jobs",0.724,0.828]];
+/*pv*/
+const P=[["Account Manager",9,8,12],["Customer Service Representative",8,8,13],["Data engineering",6,0,5],["Software Engineer",5,6,18],["Sales Manager",8,5,13],["Cloud Engineer",6,0,8],["Project management / IT",13,12,21],["Warehouse Associate",3,8,9],["Senior software/ML eng. management",0,2,3],["Registered Nurse",3,4,5],["Security Architect",1,5,5],["Operations leadership",3,5,11],["Executive Assistant",1,5,8],["Data Scientist",10,4,10],["Teller",3,0,2],["Quantitative analysis",4,1,3],["Digital Product Manager",2,5,11],["QA Automation Engineer",9,0,7],["Technical Lead",17,6,13],["Senior Accountant",1,6,6],["Physician",3,3,4],["Salesforce Developer",2,3,3],["Machine Learning Engineer",2,0,2],["Senior Business Analyst",8,3,6],["Engineering Manager",6,2,7],["Director of Financial Analysis",2,1,3],["Recruiter",4,3,9]];
+const pv=document.getElementById('pv');
+const ps={old:(a,b)=>(b[1]-b[2])-(a[1]-a[2]),new:(a,b)=>(b[2]-b[1])-(a[2]-a[1]),raters:(a,b)=>b[3]-a[3]};
+const pr=k=>{pv.innerHTML=[...P].sort(ps[k]).map(r=>`<div class="r"><span>${r[0]}</span><div class="t" style="display:flex;justify-content:center;gap:2px"><div style="width:50%;display:flex;justify-content:flex-end"><i style="display:block;height:14px;margin-top:2px;border-radius:2px;background:var(--soft);width:${(r[1]/17*100).toFixed(1)}%"></i></div><div style="width:50%"><i style="display:block;height:14px;margin-top:2px;border-radius:2px;background:var(--g);width:${(r[2]/17*100).toFixed(1)}%"></i></div></div><span class="num2">${r[1]} v ${r[2]} · ${r[3]} raters</span></div>`).join('')};
+pr('old');
+for(const b of document.querySelectorAll('#pvs button')){b.addEventListener('click',()=>{for(const o of document.querySelectorAll('#pvs button'))o.setAttribute('aria-pressed',String(o===b));pr(b.dataset.s)})}
+document.getElementById('tb').innerHTML=T.map(r=>`<div class="r"><span>${r[0]}</span>${dumb(r[1],r[2],0.6,0.9)}<span class="num2">${r[1].toFixed(2)} → ${r[2].toFixed(2)}</span></div>`).join('');
+
+const rows=[
+  {n:'Right candidates in top 20',a:0.11,b:0.25,max:0.3},
+  {n:'Progressed ranked higher (AUC)',a:0.69,b:0.84,max:1,min:0.5},
+  {n:'Top-weighted relevance (NDCG@20)',a:0.05,b:0.14,max:0.2}
+];
+document.getElementById('dumb').innerHTML=rows.map(r=>{
+  const lo=r.min||0,p=v=>((v-lo)/(r.max-lo)*100).toFixed(1);
+  return `<div class="dbr"><span>${r.n}</span><div class="dbt"><div class="seg2" style="left:${p(r.a)}%;width:${(p(r.b)-p(r.a)).toFixed(1)}%"></div><div class="d a" style="left:${p(r.a)}%"></div><div class="d b" style="left:${p(r.b)}%"></div><span class="v soft" style="left:${p(r.a)}%">${r.a.toFixed(2)}</span><span class="v" style="left:${p(r.b)}%"><b>${r.b.toFixed(2)}</b></span></div></div>`;
+}).join('');
+}
+
+/*squares*/
+{for(const d of document.querySelectorAll('.sq .dots')){d.innerHTML='<i></i>'.repeat(+d.dataset.n)}}
+/*afp*/
+{
+const D={
+precise:{hint:'Precise: the exact role and must-have skills, close to the site.',
+role:['Process engineer','Senior process engineer','Manufacturing engineer'],
+skill:['Process optimisation','Root cause analysis','Six Sigma','Lean manufacturing','Statistical process control'],
+co:['Tier 1 competitors (12)','!IS NOT: own company'],
+loc:['Within 25 miles of site']},
+narrow:{hint:'Narrow: adds adjacent titles and related skills, and widens the area.',
+role:['Process engineer','Senior process engineer','Manufacturing engineer','Production engineer','Process development engineer','Industrial engineer','Quality engineer','Yield engineer','Continuous improvement engineer','Process integration engineer','Equipment engineer','Lead process engineer'],
+skill:['Process optimisation','Root cause analysis','Six Sigma','Lean manufacturing','Statistical process control','Design of experiments','FMEA','Kaizen','Process validation','CAPA','Wafer fabrication','Manufacturing execution systems','Minitab','Data analysis','Python','Change control'],
+co:['Tier 1 competitors (12)','Tier 2 suppliers (18)','Contract manufacturers (9)','!IS NOT: own company'],
+loc:['Within 50 miles of site','Commutable to site']},
+broad:{hint:'Broad: transferable roles across the industry, nationwide. Long lists fold to two lines.',
+role:['Process engineer','Senior process engineer','Manufacturing engineer','Production engineer','Process development engineer','Industrial engineer','Quality engineer','Yield engineer','Continuous improvement engineer','Process integration engineer','Equipment engineer','Lead process engineer','Manufacturing process engineer','Operations engineer','Reliability engineer','Materials engineer','Chemical engineer','Test engineer','Product engineer','Automation engineer','Process control engineer','Senior manufacturing engineer','Engineering manager','Production manager','Lean specialist','Operational excellence lead','NPI engineer'],
+skill:['Process optimisation','Root cause analysis','Six Sigma','Lean manufacturing','Statistical process control','Design of experiments','FMEA','Kaizen','Process validation','CAPA','Wafer fabrication','Manufacturing execution systems','Minitab','Data analysis','Python','Change control','ISO 9001','GMP','Cleanroom protocols','Photolithography','Thin film deposition','Etch processes','Metrology','PLC programming','SCADA','Value stream mapping','5S','Project management','Supplier quality','Cost reduction','Technical writing'],
+co:['Tier 1 competitors (12)','Tier 2 suppliers (18)','Contract manufacturers (9)','Semiconductor and electronics (140)','Automotive manufacturing (65)','Medical devices (48)','!IS NOT: own company'],
+loc:['Same country','Open to relocation']}
+};
+const box=document.getElementById('afp');
+if(box){
+const open={};let mode='precise';
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const chip=v=>v.startsWith('!')?`<span class="chip not">${esc(v.slice(1))}</span>`:`<span class="chip ai">${esc(v)}</span>`;
+function fold(el,f){
+  const kids=[...el.querySelectorAll('.chip:not(.more)')];
+  if(open[f]||kids.length<2)return;
+  const top=kids[0].offsetTop,lh=kids[0].offsetHeight+6;
+  const limit=top+lh*2-2;
+  let cut=kids.findIndex(k=>k.offsetTop>=limit);
+  if(cut<0)return;
+  const btn=document.createElement('button');btn.type='button';btn.className='chip more';
+  const place=n=>{btn.textContent='+'+(kids.length-n)+' more';kids.forEach((k,i)=>k.hidden=i>=n)};
+  el.appendChild(btn);place(cut);
+  while(cut>1&&btn.offsetTop>=limit){cut--;place(cut)}
+  btn.setAttribute('aria-expanded','false');
+  btn.addEventListener('click',()=>{open[f]=true;draw(f)});
+}
+function draw(only){
+  for(const el of box.querySelectorAll('.cl')){
+    const f=el.dataset.f;if(only&&f!==only)continue;
+    const list=[...D[mode][f]].sort((a,b)=>(b.startsWith('!')?1:0)-(a.startsWith('!')?1:0));
+    el.innerHTML=list.map(chip).join('');
+    if(open[f]&&list.length>3){const b=document.createElement('button');b.type='button';b.className='chip more';b.textContent='Show less';b.setAttribute('aria-expanded','true');b.addEventListener('click',()=>{open[f]=false;draw(f)});el.appendChild(b)}
+    fold(el,f);
+  }
+}
+function setMode(m){mode=m;for(const k in open)delete open[k];
+  for(const b of box.querySelectorAll('.seg button'))b.setAttribute('aria-pressed',String(b.dataset.m===m));
+  document.getElementById('afp-hint').textContent=D[m].hint;draw()}
+for(const b of box.querySelectorAll('.seg button'))b.addEventListener('click',()=>setMode(b.dataset.m));
+let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>draw(),150)});
+window.addEventListener('hashchange',()=>setTimeout(()=>draw(),0));
+setMode('precise');
+}
+}
+</script>
+</body>
+</html>
