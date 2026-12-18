@@ -74,6 +74,11 @@ a{color:inherit}
 .toc a{color:var(--soft);text-decoration:none;padding:4px 8px}
 .toc a:hover{background:var(--ink);color:#fff}
 
+#c-agent-to-filters .hero .wrap{grid-template-areas:"n h" "k t" ". l" ". p" ". f"}
+.tldr{grid-area:t;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0 4px;margin-bottom:32px;font-size:16px;line-height:1.55}
+.tldr>b{display:block;font-size:13px;font-weight:600;margin-bottom:8px;background:var(--hl);width:max-content}
+.tldr ul{margin:0;padding-left:18px;list-style:square}.tldr li{margin-bottom:10px}.tldr li::marker{color:var(--g)}
+.kicker{align-self:start}
 /* sections */
 .sec{counter-increment:sec;padding-bottom:clamp(64px,9vw,120px)}
 .sec .wrap>*{grid-column:2}
@@ -258,7 +263,7 @@ footer .wrap span:first-child{color:var(--ink);font-weight:500}
 
 @media(max-width:900px){
 .hero .wrap,.sec .wrap,footer .wrap{grid-template-columns:minmax(0,1fr)}
-.hero .wrap{grid-template-areas:"n" "k" "h" "l" "p" "f"}
+.hero .wrap,#c-agent-to-filters .hero .wrap{grid-template-areas:"n" "k" "h" "t" "l" "p" "f"}
 .sec .wrap>*,.sec .wrap::before{grid-column:1}
 .sec .wrap::before{grid-row:auto;font-size:48px;letter-spacing:-3px;margin-bottom:12px}
 .hero .wrap::before{font-size:56px;letter-spacing:-3px;margin-bottom:16px}
@@ -295,17 +300,23 @@ table{font-size:13px}
 <div>
 <div class="kicker">Case study 1 · Beamery CRM · 2025–2026</div>
 <h1>The agent belonged in an MCP. The AI belonged inside the workflow.</h1>
-<p class="lead">Our sourcing agent worked, but only about 2 customers could legally use it. I mined 792 real conversations and found the value was in the searches it built, not the chat. So we embedded that AI directly in recruiters' filters, which 20x more Fortune 500 customers could enable, and moved the agent to where enterprises want agents: an MCP inside their own AI assistant. Every pilot customer moved across in 14 days.</p>
+<div class="tldr"><b>TL;DR</b><ul>
+<li><b>Why it mattered:</b> Beamery's flagship release of the year and leadership's highest priority. It was a retention play for our largest enterprise accounts and a door to new sales: agentic sourcing was the top ask in RFPs, so getting it into customers' hands gave us a competitive edge.</li>
+<li><b>A strategic agent:</b> our sourcing agent found the right people with 4x the precision of current search. Early vibe-coded prototypes let sales demo it to customers from the very start of the process.</li>
+<li><b>A change of strategy:</b> its agentic legal terms meant only about 2 customers could switch it on, so we re-shaped it around the value. The AI that built the searches moved into recruiters' filters, under the standard AI terms 42 customers had already signed.</li>
+<li><b>The agent became an MCP:</b> agentic search now runs inside customers' own AI assistants, under the AI governance they already have.</li>
+</ul></div>
+<p class="lead">Our sourcing agent found the right people with 4x the precision of existing search, but its legal terms meant only about 2 customers could switch it on. I analysed 792 pilot conversations and found the value sat in the searches it built, not the chat. So we split it: the AI moved into recruiters' existing filters, which 42 customers (20x more Fortune 500 accounts) could enable under terms they had already signed, and the agent moved to an MCP inside customers' own AI assistants. Every pilot customer moved to the embedded AI within 30 days.</p>
 <div class="facts">
-<div><b>792</b><span>agent conversations analysed</span></div>
-<div><b>66%</b><span>of generated searches acted on</span></div>
-<div class="key"><b>2 → 42</b><span>customers able to use it</span></div>
-<div><b>14 days</b><span>to retire the agent</span></div>
+<div><b>4x</b><span>search precision vs existing search</span></div>
+<div class="key"><b>2 → 42</b><span>customers able to use it, a 20x gain in reach</span></div>
+<div><b>66%</b><span>of generated searches resulted in outreach</span></div>
+<div><b>30 days</b><span>to move every pilot customer and retire the agent</span></div>
 </div>
 </div>
 <div class="panel">
 <h3>Customers who could enable the AI search</h3>
-<p class="soft small">The agent needed agentic AI terms; filters only needed the standard AI terms most customers had already signed.</p>
+<p class="soft small">The agent needed separate agentic AI legal terms; the filters needed only the standard AI terms most customers had already signed. In 2026, Fortune 500 legal teams remain cautious about approving agentic AI products.</p>
 <div class="sq" role="img" aria-label="Agent pilot: about 2 customers. AI assisted filters: 42 customers.">
 <div><b>~2</b><div><div class="dots" data-n="2"></div><span>Agent pilot</span></div></div>
 <div><b>42</b><div><div class="dots hi" data-n="42"></div><span>AI assisted filters</span></div></div>
@@ -318,9 +329,9 @@ table{font-size:13px}
 <div class="band sec" id="r-problem"><div class="wrap">
 <div><div class="lab">Problem</div><h2>A good agent that almost nobody could switch on</h2></div>
 <div>
-<p>Recruiters at enterprise companies search their own CRM for people to approach. Building a good search is slow: job titles, skills, companies, locations and radius, all set by hand. Our agent took a role in chat and returned ready-made search strategies.</p>
-<p>The demos landed, but procurement didn't. Using an autonomous agent needed a separate legal addendum, so only about 2 live customers could use it. Meanwhile 42 customers had already signed the standard AI terms for LLM features.</p>
-<div class="callout"><b>The real question:</b> which part of the agent creates the value, and where should each part live?</div>
+<p>Enterprise recruiters spend hours hand-building searches: job titles, skills, companies, locations and radius. Our agentic search turned a role into ready-made search strategies, with prompts shaped by user research, design partnering and analysis of existing searches. It outperformed both manual and current AI search by 4x.</p>
+<p>The demos landed; procurement didn't. An autonomous agent needed a separate legal addendum, so only about 2 live customers could use it, and customers' internal backlogs for approving AI tools were growing. Meanwhile 42 customers had already signed our standard AI terms.</p>
+<div class="callout"><b>The real question:</b> which part of the agent creates the value, and can we get that value to customers with a lower-risk approach?</div>
 </div></div></div>
 
 <div class="band sec" id="r-assume"><div class="wrap">
@@ -337,7 +348,7 @@ table{font-size:13px}
 
 <div class="band sec" id="r-disc"><div class="wrap">
 <div><div class="lab">Discovery</div><h2>The traces said: keep the filters, fix the reach</h2>
-<p class="soft">I exported every agent trace, stitched them into 792 conversations from 127 users at 19 companies, diffed every filter edit and joined it to product analytics.</p></div>
+<p class="soft">I exported every agent trace, stitched them into 792 conversations from 127 users at 5 companies, diffed every filter edit and joined it to product analytics.</p></div>
 <div>
 <div class="flow" aria-label="From conversation to action">
 <div class="st"><b class="num">604</b><span>real conversations, Jan–Jun</span></div><div class="ar">→</div>
@@ -349,13 +360,13 @@ table{font-size:13px}
 <div class="div">
 <div class="drow"><div class="l"><span class="num">27</span><i style="width:90%"></i></div><div class="lb">Core skills</div><div class="r"><i style="width:30%"></i><span class="num">9</span></div></div>
 <div class="drow"><div class="l"><span class="num">26</span><i style="width:87%"></i></div><div class="lb">Job titles</div><div class="r"><i style="width:27%"></i><span class="num">8</span></div></div>
-<div class="drow"><div class="l"><span class="num">8</span><i style="width:27%"></i></div><div class="lb">Companies</div><div class="r"></div></div>
+<div class="drow"><div class="l"><span class="num">8</span><i style="width:27%"></i></div><div class="lb">Companies</div><div class="r"><span class="num">0</span></div></div>
 <div class="drow"><div class="l"><span class="num">2</span><i style="width:7%"></i></div><div class="lb">Locations</div><div class="r"><i style="width:57%"></i><span class="num">17</span></div></div>
 </div>
 <div class="legend"><span><i style="background:var(--o)"></i>Remove-only edits</span><span><i style="background:var(--g)"></i>Add-only edits</span></div>
-<p style="margin-top:16px">The pattern in one line: the AI was <b>too clever on precision and too timid on reach</b>. Users stripped generic skills and adjacent job titles, then added the sites and radius they knew. The data also exposed a real bug: one customer's own company kept appearing in its "ideal companies" list.</p>
-<p style="margin-top:12px">Two conclusions followed. <b>The AI belonged inside the workflow</b>: recruiters already live in the filter panel, so that's where the generated search should appear. <b>The agent belonged in an MCP</b>: enterprises were adopting Claude, Copilot and Gemini under their own AI governance, so agentic search should run there, not in a chat window inside our product.</p>
-<p class="soft small">A 12-person survey agreed: useful but fragile ("when it works, it works"), NPS about −25 on a small sample, latency named again and again, and 10 of 12 had intake notes they couldn't give the agent.</p>
+<p style="margin-top:16px"><b>What the data said:</b> the AI was <b>too clever on precision and too timid on reach</b>. Recruiters stripped generic skills and adjacent job titles, then added the sites and radius they knew. The data also exposed a real bug: one customer's own company kept appearing in its "ideal companies" list.</p>
+<p style="margin-top:12px">That led to two decisions. <b>The AI belonged inside the workflow:</b> recruiters already live in the filter panel, and user calls and analytics showed a chat-only experience was too big a jump. <b>The agent belonged in an MCP:</b> enterprises were adopting Claude, Copilot and Gemini under their own AI governance, so agentic search should run there, not in a chat window inside our product.</p>
+<p class="soft small">A user survey backed this: useful but fragile ("when it works, it works"), NPS about −25. Recruiters wanted more speed, but not at the cost of quality.</p>
 </div></div></div>
 
 <div class="band sec" id="r-mit"><div class="wrap">
@@ -423,14 +434,14 @@ table{font-size:13px}
 <div class="band sec" id="r-deliv"><div class="wrap">
 <div><div class="lab">Delivery</div><h2>From trace analysis to agent switch-off</h2></div>
 <div class="tl">
-<div><span class="when">Nov 2025 – Jun 2026</span><b>Agent pilot runs</b> with a handful of customers</div>
+<div><span class="when">Mar 2026 – Jun 2026</span><b>Agent pilot runs</b> with a handful of customers</div>
 <div class="key"><span class="when">Jun 2026</span><b>Trace and survey analysis</b>: the value is in the filters</div>
 <div><span class="when">Aug 2026</span><b>Phase 1 requirements</b>: move generation into the filter panel</div>
 <div><span class="when">Sep 2026</span><b>Concept tests</b> with 6 recruiters, 3 prototype versions</div>
 <div><span class="when">Oct 2026</span><b>Golden dataset QA</b> and team testing in sandbox</div>
 <div class="key"><span class="when">30 Oct 2026</span><b>Limited availability</b>: first users live</div>
 <div class="key"><span class="when">17 Nov 2026</span><b>Decision</b>: retire the agent, move everyone to filters</div>
-<div><span class="when">3 Dec 2026</span><b>Agent switched off</b>; one account kept on until the next release</div>
+<div><span class="when">3 Dec 2026</span><b>Agent switched off</b></div>
 </div>
 </div></div>
 
