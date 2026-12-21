@@ -292,6 +292,16 @@ td.n:last-child,th.n:last-child{padding-right:0}
 .dbt .d.a{background:var(--bg);border:1.5px solid var(--ink)}
 .dbt .d.b{background:var(--g)}
 .dbt .v{position:absolute;top:-16px;font-size:13px;transform:translateX(-50%);white-space:nowrap;font-variant-numeric:tabular-nums}
+.proto{margin:22px 0 0}
+.proto img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.proto .zoom{display:block;cursor:zoom-in}
+.proto figcaption{font-size:13px;color:var(--soft);margin-top:6px}
+.proto figcaption b{color:var(--ink,#111);font-weight:600}
+.proto.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end}
+.proto.two figure:first-child{grid-column:1/-1}
+.proto.two figure{margin:0}
+@media(max-width:760px){.proto.two{grid-template-columns:1fr}}
+.proto.two .side{font-size:13px;color:var(--soft);margin:0 0 6px}
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:16px;margin-top:18px}
 .shots figure{margin:0}
 .shots img{width:100%;height:auto;display:block;border:1px solid var(--line)}
@@ -491,6 +501,7 @@ table{font-size:13px}
 <div class="fl"><b>Location</b><div class="cl" data-f="loc"></div></div>
 </div>
 <p class="note">Illustrative mock-up of the concept, with sample values. Try the three breadth options, and click “more” to open a long list.</p>
+<div class="proto two"><figure><a class="zoom" href="img/proto-ai-filters.jpg" target="_blank" rel="noopener"><img src="img/proto-ai-filters.jpg" alt="Prototype of Suggested Contacts for a Site Reliability Engineer II vacancy: a candidate card on the left, and a filter panel on the right with the job role filled by AI at Precise, listing title variants such as SRE II and Reliability Engineer." loading="lazy"></a><figcaption><b>Prototype.</b> Filters filled by AI from the vacancy, editable before searching.</figcaption></figure><figure><a class="zoom" href="img/proto-precision.jpg" target="_blank" rel="noopener"><img src="img/proto-precision.jpg" alt="Prototype of the breadth control open, showing Broad, Narrow and Precise, each with a one-line definition." loading="lazy"></a><figcaption>Breadth as a plain choice, each option defined.</figcaption></figure><p class="side">Recruiters choose how wide to cast the net in their own words, not a similarity threshold. From Beamery’s design prototypes, with sample people and companies.</p></div>
 </div></div></div>
 
 <div class="band sec" id="r-use"><div class="wrap">
@@ -711,6 +722,7 @@ table{font-size:13px}
 <div class="band sec" id="j-use"><div class="wrap">
 <div><div class="lab">Usability</div><h2>Where recruiters meet the parser</h2></div>
 <div><p>Recruiters never see "the parser". They see a vacancy that calibrates itself from the job description, and later AI assisted filters built from it. When there's no job description, the interface asks for one rather than guessing badly.</p></div>
+<figure class="proto"><a class="zoom" href="img/proto-calibration.jpg" target="_blank" rel="noopener"><img src="img/proto-calibration.jpg" alt="Prototype of an assistant reply calibrating an SRE manager vacancy: canonical role and level, key signals from the job description by weight, and a note that management evidence is read from work history." loading="lazy"></a><figcaption><b>Prototype.</b> What the parser gives a recruiter: a canonical role and level, and the signals weighted from the job description.</figcaption></figure>
 </div></div>
 
 <div class="band sec" id="j-champ"><div class="wrap">
@@ -964,6 +976,7 @@ table{font-size:13px}
 <div class="st ok"><b>3. Humans on Prolific</b><span>Validate the judge and catch what it misses</span></div><div class="ar">→</div>
 <div class="st"><b>Release call</b><span>Ship, fix or reword the claim</span></div>
 </div>
+<figure class="proto"><a class="zoom" href="img/proto-match-eval.jpg" target="_blank" rel="noopener"><img src="img/proto-match-eval.jpg" alt="Prototype of the blind comparison study: a Data Engineer vacancy with required skills, seniority, company size and industry, two anonymous candidates side by side, and buttons for A is better, B is better, both equally good or neither." loading="lazy"></a><figcaption><b>Prototype.</b> The blind comparison raters saw: one vacancy, two anonymous synthetic candidates, four answers.</figcaption></figure>
 
 <div class="evgrid">
 <div class="evc">
@@ -1150,6 +1163,7 @@ table{font-size:13px}
 <div class="fp"><b>Job title · must have</b><span class="chip ai">Field technician</span><span class="chip ai">Service technician</span><b>Skills · must have</b><span class="chip ai">Diagnostics</span><span class="chip ai">Hydraulics</span><b>Location</b><span class="chip">Within 25 miles</span></div>
 </div>
 <p class="note">Illustrative mock-up with sample values.</p>
+<figure class="proto"><a class="zoom" href="img/proto-search.jpg" target="_blank" rel="noopener"><img src="img/proto-search.jpg" alt="Prototype of the unified search results for Head Chef in London: ranked candidate cards with work history, and a filter panel with a breadth slider from Broadest to Precise for job role and skills." loading="lazy"></a><figcaption><b>Prototype.</b> The same search everywhere: ranked cards, filters pre-filled, breadth as a slider.</figcaption></figure>
 </div></div></div>
 
 <div class="band sec" id="u-use"><div class="wrap">
@@ -1385,6 +1399,7 @@ table{font-size:13px}
 <tr><td><b>Slack</b></td><td>Through an orchestrator that needs user-scoped tokens</td></tr>
 </tbody></table></div>
 <div class="callout"><b>So we split the product:</b> the MCP everywhere, a reference skill pack in Claude, and guidance in tool descriptions for every other assistant, because there it’s the only guidance that reaches the model.</div>
+<figure class="proto"><a class="zoom" href="img/proto-assistant-chat.jpg" target="_blank" rel="noopener"><img src="img/proto-assistant-chat.jpg" alt="Prototype of Beamery inside a chat assistant: the recruiter asks for internal candidates worth considering first, and the reply lists three ranked internal moves, each with a reason, plus buttons to search external prospects or flag for mobility review." loading="lazy"></a><figcaption><b>Prototype.</b> The same tools in another front door: ranked internal candidates with reasons, asked for in chat.</figcaption></figure>
 </div></div></div>
 
 <div class="band sec" id="m-dec"><div class="wrap">
